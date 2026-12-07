@@ -19,8 +19,8 @@ android {
         applicationId = "com.maito187.documorphpro"
         minSdk = 24
         targetSdk = 34
-        versionCode = 223
-        versionName = "2.2.3"
+        versionCode = 224
+        versionName = "2.2.4"
     }
 
     signingConfigs {

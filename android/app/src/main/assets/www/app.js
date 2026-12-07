@@ -4,7 +4,7 @@
 (() => {
     const H = window.KirokuHelpers || {};
     const REPO = 'maito187/kiroku';
-    const APP_VERSION = (window.AndroidBridge && window.AndroidBridge.getAppVersion?.()) || '2.2.3';
+    const APP_VERSION = (window.AndroidBridge && window.AndroidBridge.getAppVersion?.()) || '2.2.4';
     const CHUNK_THRESHOLD = 1.5 * 1024 * 1024;
     const CHUNK_SLICE_BYTES = 524286; // múltiplo de 3 para chunks Base64 limpios
 

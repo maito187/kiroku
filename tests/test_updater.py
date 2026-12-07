@@ -29,15 +29,15 @@ class UpdaterTests(unittest.TestCase):
     def test_check_for_update_detects_newer_release(self):
         fake_release = {
             "tag_name": "v9.9.9",
-            "name": "DocuMorph Pro v9.9.9",
+            "name": "Kiroku v9.9.9",
             "body": "Mejoras de prueba",
             "html_url": "https://github.com/maito187/kiroku/releases/tag/v9.9.9",
             "draft": False,
             "prerelease": False,
             "assets": [
                 {
-                    "name": "DocuMorphPro-Setup.exe",
-                    "browser_download_url": "https://github.com/maito187/kiroku/releases/download/v9.9.9/DocuMorphPro-Setup.exe",
+                    "name": "Kiroku-Setup.exe",
+                    "browser_download_url": "https://github.com/maito187/kiroku/releases/download/v9.9.9/Kiroku-Setup.exe",
                     "size": 1234567,
                 },
                 {
@@ -52,7 +52,7 @@ class UpdaterTests(unittest.TestCase):
         self.assertTrue(info["available"])
         self.assertEqual(info["latest_version"], "9.9.9")
         self.assertEqual(info["notes"], "Mejoras de prueba")
-        self.assertTrue(info["windows_url"].endswith("DocuMorphPro-Setup.exe"))
+        self.assertTrue(info["windows_url"].endswith("Kiroku-Setup.exe"))
         self.assertTrue(info["apk_url"].endswith("Kiroku-Android.apk"))
 
     def test_download_rejects_untrusted_url_and_bad_hash(self):
@@ -60,7 +60,7 @@ class UpdaterTests(unittest.TestCase):
             "tag_name": "v9.9.9",
             "assets": [
                 {
-                    "name": "DocuMorphPro-Setup.exe",
+                    "name": "Kiroku-Setup.exe",
                     "browser_download_url": "https://evil.example.com/setup.exe",
                     "size": 200000,
                 }
@@ -77,8 +77,8 @@ class UpdaterTests(unittest.TestCase):
             "tag_name": "v9.9.9",
             "assets": [
                 {
-                    "name": "DocuMorphPro-Setup.exe",
-                    "browser_download_url": "https://github.com/maito187/kiroku/releases/download/v9.9.9/DocuMorphPro-Setup.exe",
+                    "name": "Kiroku-Setup.exe",
+                    "browser_download_url": "https://github.com/maito187/kiroku/releases/download/v9.9.9/Kiroku-Setup.exe",
                     "size": len(payload),
                     "digest": "sha256:" + ("0" * 64),
                 }
@@ -121,7 +121,7 @@ class UpdaterTests(unittest.TestCase):
             "release_url": "https://github.com/maito187/kiroku/releases/tag/v9.9.9",
             "available": True,
             "installable": True,
-            "windows_url": "https://github.com/maito187/kiroku/releases/download/v9.9.9/DocuMorphPro-Setup.exe",
+            "windows_url": "https://github.com/maito187/kiroku/releases/download/v9.9.9/Kiroku-Setup.exe",
             "apk_url": "https://github.com/maito187/kiroku/releases/download/v9.9.9/Kiroku-Android.apk",
         }
         with patch.object(main, "check_for_update", return_value=sample):

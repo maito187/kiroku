@@ -40,7 +40,7 @@ try {
         param($text)
         $text -replace 'APP_VERSION = "\d+\.\d+\.\d+"', "APP_VERSION = `"$Version`""
     }
-    Update-Utf8File "installer\DocuMorphPro.iss" {
+    Update-Utf8File "installer\Kiroku.iss" {
         param($text)
         ($text `
             -replace '#define MyAppVersion "\d+\.\d+\.\d+"', "#define MyAppVersion `"$Version`"" `
@@ -99,7 +99,7 @@ try {
     & "$AndroidHome\build-tools\34.0.0\apksigner.bat" verify $apkOut
     if ($LASTEXITCODE -ne 0) { throw "apksigner verify fallo." }
 
-    $setupOut = Join-Path $Root "artifacts\DocuMorphPro-Setup.exe"
+    $setupOut = Join-Path $Root "artifacts\Kiroku-Setup.exe"
     if (-not (Test-Path $setupOut)) { throw "Falta $setupOut." }
 
     Write-Host "[4/5] Subiendo commit y tag v$Version a GitHub..." -ForegroundColor Cyan
@@ -121,9 +121,9 @@ try {
 ### Verificaci${ChOAcute}n
 - ``python -m unittest discover -s tests -v`` $ChEmDash pruebas unitarias y de API aprobadas.
 - ``python -m tests.check_pdf`` $ChEmDash comprobaciones funcionales aprobadas.
-- ``PyInstaller`` + ``Inno Setup 6`` $ChEmDash **``DocuMorphPro-Setup.exe`` (``$setupMiB``)**.
+- ``PyInstaller`` + ``Inno Setup 6`` $ChEmDash **``Kiroku-Setup.exe`` (``$setupMiB``)**.
 - ``Gradle 8.7`` + ``apksigner verify`` $ChEmDash **``Kiroku-Android.apk`` (``$apkMiB``, firma v2)**.
-- **SHA-256 (``DocuMorphPro-Setup.exe``):** ``$setupHash``
+- **SHA-256 (``Kiroku-Setup.exe``):** ``$setupHash``
 - **SHA-256 (``Kiroku-Android.apk``):** ``$apkHash``
 "@
     $notesFile = Join-Path $env:TEMP "dm_release_$Version.md"

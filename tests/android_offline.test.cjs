@@ -87,7 +87,7 @@ global.window = {
   JSZip,
   pdfjsLib,
   AndroidBridge: {
-    getAppVersion: () => '2.2.3',
+    getAppVersion: () => '2.2.4',
     getAvailableStorageMb: () => mockAvailableMb,
     saveBase64File: (filename, mime, base64) => {
       saved = { filename, mime, bytes: Buffer.from(base64, 'base64'), mode: 'single' };

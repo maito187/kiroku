@@ -1,4 +1,4 @@
-# Android autónomo · Kiroku v2.2.3 (`versionCode 223`)
+# Android autónomo · Kiroku v2.2.4 (`versionCode 224`)
 
 El APK procesa documentos, OCR e imágenes localmente en el teléfono, sin conectarse a ningún servidor de PC ni servicio externo.
 
@@ -16,8 +16,8 @@ El APK procesa documentos, OCR e imágenes localmente en el teléfono, sin conec
 
 ## Instalación del APK firmado
 
-1. Copia `artifacts/Kiroku-Android-v2.2.3.apk` (o `Kiroku-Android.apk` en Releases) al teléfono Android (`minSdk 24` / Android 7.0 o superior).
-2. Verifica opcionalmente su integridad contra `artifacts/SHA256SUMS.txt` (`4919dad20e1e76f0636ef0c0d66aaf4b5415238dd7fbf49f225a324ed3739541`).
+1. Copia `artifacts/Kiroku-Android-v2.2.4.apk` (o `Kiroku-Android.apk` en Releases) al teléfono Android (`minSdk 24` / Android 7.0 o superior).
+2. Verifica opcionalmente su integridad contra `artifacts/SHA256SUMS.txt` (`039cf87644447302c16c9aa8f45df376e0f30dd7535462e7b983e9a31c2ef633`).
 3. Abre el APK en el dispositivo y permite la instalación desde el origen elegido (Android solicitará permiso de notificaciones en Android 13+ para mostrar progreso en descargas de video en segundo plano).
 
 ## Validación y compilación

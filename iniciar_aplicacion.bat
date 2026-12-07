@@ -1,9 +1,9 @@
 @echo off
 setlocal
-title DocuMorph Pro
+title Kiroku
 cd /d "%~dp0"
 
-if exist "dist\DocuMorphPro\DocuMorphPro.exe" goto ejecutable
+if exist "dist\Kiroku\Kiroku.exe" goto ejecutable
 if exist ".venv\Scripts\python.exe" goto entorno_local
 where py >nul 2>nul
 if not errorlevel 1 goto lanzador_python
@@ -12,7 +12,7 @@ if not errorlevel 1 goto python_sistema
 goto sin_python
 
 :ejecutable
-start "" "dist\DocuMorphPro\DocuMorphPro.exe" %*
+start "" "dist\Kiroku\Kiroku.exe" %*
 if errorlevel 1 goto error_ejecutable
 exit /b 0
 
@@ -52,13 +52,13 @@ pause
 exit /b %APP_EXIT%
 
 :error_ejecutable
-echo [ERROR] No se pudo abrir dist\DocuMorphPro\DocuMorphPro.exe.
+echo [ERROR] No se pudo abrir dist\Kiroku\Kiroku.exe.
 pause
 exit /b 1
 
 :sin_python
 echo [ERROR] No se encontro la aplicacion compilada ni Python.
-echo Usa la carpeta completa dist\DocuMorphPro o instala Python 3.12
+echo Usa la carpeta completa dist\Kiroku o instala Python 3.12
 echo y las dependencias indicadas en README.md.
 pause
 exit /b 1

@@ -1,4 +1,4 @@
-# Matriz de estado (v2.2.3 · Kiroku)
+# Matriz de estado (v2.2.4 · Kiroku)
 
 | Módulo | Implementación actual | Alcance pendiente |
 |---|---|---|

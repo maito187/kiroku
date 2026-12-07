@@ -16,8 +16,8 @@ try {
         if ($LASTEXITCODE -ne 0) { throw "Las pruebas fallaron." }
     }
 
-    Write-Host "[2/3] Compilando ejecutable con PyInstaller..." -ForegroundColor Cyan
-    & $Python -m PyInstaller --noconfirm --clean DocuMorphPro.spec
+    Write-Host "[2/3] Compilando ejecutable Kiroku con PyInstaller..." -ForegroundColor Cyan
+    & $Python -m PyInstaller --noconfirm --clean Kiroku.spec
     if ($LASTEXITCODE -ne 0) { throw "PyInstaller fallo." }
 
     Write-Host "[3/3] Empaquetando artefactos en artifacts/..." -ForegroundColor Cyan

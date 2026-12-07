@@ -42,7 +42,7 @@ class RenderTests(unittest.TestCase):
 
     def test_startup_health_and_shutdown(self):
         with TestClient(main.app) as client:
-            self.assertEqual(client.get('/healthz').json(),{'status':'ok','app':'DocuMorph Pro'})
+            self.assertEqual(client.get('/healthz').json(),{'status':'ok','app':'Kiroku'})
             self.assertEqual(client.get('/').status_code,200)
 
     def test_formats_and_downloads(self):

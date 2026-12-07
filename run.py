@@ -45,7 +45,7 @@ warnings.filterwarnings("ignore", message=".*fitz.*")
 if sys.platform == "win32":
     try:
         import ctypes
-        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("DocuMorphPro.App.1.7")
+        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("Kiroku.App.2.2")
     except Exception:
         pass
 
@@ -79,14 +79,14 @@ def find_available_port(start_port=8000, max_attempts=20) -> int:
     for port in range(start_port, start_port + max_attempts):
         if is_port_free(port):
             return port
-    raise RuntimeError("No hay un puerto local disponible para iniciar DocuMorph Pro.")
+    raise RuntimeError("No hay un puerto local disponible para iniciar Kiroku.")
 
 
 def is_documorph_running(port=8000) -> bool:
     """Un HTTP 200 de otro programa no identifica una instancia de esta app."""
     request = urllib.request.Request(
         f"http://127.0.0.1:{port}/healthz",
-        headers={"User-Agent": "DocuMorphCheck"},
+        headers={"User-Agent": "KirokuCheck"},
     )
     try:
         # El servidor local debe poder comprobarse incluso si hay un proxy del sistema.
@@ -96,7 +96,7 @@ def is_documorph_running(port=8000) -> bool:
                 return False
             health = json.loads(response.read(4096).decode("utf-8"))
             return isinstance(health, dict) and (
-                health.get("status") == "ok" and health.get("app") == "DocuMorph Pro"
+                health.get("status") == "ok" and health.get("app") == "Kiroku"
             )
     except (OSError, ValueError, urllib.error.URLError):
         return False
@@ -182,24 +182,24 @@ def open_native_window(app_url):
 
 
 def open_browser(app_url):
-    print(f"[DocuMorph Pro] Abriendo navegador: {app_url}")
+    print(f"[Kiroku] Abriendo navegador: {app_url}")
     if not webbrowser.open(app_url):
         raise RuntimeError(f"No se pudo abrir el navegador. Dirección de la aplicación: {app_url}")
 
 
 def wait_for_browser_server(thread):
-    print("[DocuMorph Pro] Para cerrar el servidor, pulsa Ctrl+C en esta ventana.")
+    print("[Kiroku] Para cerrar el servidor, pulsa Ctrl+C en esta ventana.")
     while thread.is_alive():
         thread.join(timeout=0.5)
     raise RuntimeError("El servidor local se detuvo inesperadamente. Vuelve a abrir la aplicación.")
 
 
 def show_startup_error(error):
-    message = f"No se pudo iniciar DocuMorph Pro.\n\n{error}"
+    message = f"No se pudo iniciar Kiroku.\n\n{error}"
     print(f"[ERROR] {message}", file=sys.stderr)
     if getattr(sys, "frozen", False) and sys.platform == "win32":
         import ctypes
-        ctypes.windll.user32.MessageBoxW(None, message, "DocuMorph Pro", 0x10)
+        ctypes.windll.user32.MessageBoxW(None, message, "Kiroku", 0x10)
 
 
 def cleanup_local_temp_files():
@@ -235,10 +235,10 @@ def main():
 
         if existing_instance:
             write_diagnostic(f"Instancia existente en {app_url}")
-            print(f"[DocuMorph Pro] Ya existe una instancia activa en {app_url}")
+            print(f"[Kiroku] Ya existe una instancia activa en {app_url}")
         else:
             write_diagnostic(f"Iniciando servidor en {app_url}")
-            print(f"[DocuMorph Pro] Iniciando núcleo en {app_url} ...")
+            print(f"[Kiroku] Iniciando núcleo en {app_url} ...")
             server, thread = start_server_thread(target_port)
             if not wait_for_server(target_port, server, thread):
                 write_diagnostic(f"El servidor no inició; thread_alive={thread.is_alive()} started={server.started}")

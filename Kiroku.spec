@@ -14,8 +14,6 @@ datas += collect_data_files('yt_dlp_ejs')
 datas += [(str(project_dir / 'tools'), 'tools')]
 datas += collect_data_files('yt_dlp')
 
-# Uvicorn carga estos mÃ³dulos mediante cadenas; fijamos los backends en run.py.
-# El hook oficial de webview recoge WebView2 y sus DLL de Windows.
 hiddenimports = [
     'uvicorn.logging',
     'uvicorn.loops.asyncio',
@@ -54,7 +52,7 @@ exe = EXE(
     a.scripts,
     [],
     exclude_binaries=True,
-    name='DocuMorphPro',
+    name='Kiroku',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
@@ -70,5 +68,5 @@ coll = COLLECT(
     a.datas,
     strip=False,
     upx=False,
-    name='DocuMorphPro',
+    name='Kiroku',
 )

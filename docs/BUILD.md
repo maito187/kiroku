@@ -12,9 +12,8 @@ python -m unittest discover -s tests -v
 ```
 
 El script `scripts/build.ps1`:
-1. Ejecuta PyInstaller usando `DocuMorphPro.spec` hacia `dist/DocuMorphPro/`.
-2. Empaqueta la versión portable en `artifacts/DocuMorphPro-Portable.zip`.
-3. Si Inno Setup 6 está instalado, genera el instalador en `artifacts/DocuMorphPro-Setup.exe`.
+1. Ejecuta PyInstaller usando `Kiroku.spec` hacia `dist/Kiroku/`.
+2. Si Inno Setup 6 está instalado, genera el instalador en `artifacts/Kiroku-Setup.exe` (o paquete portable `artifacts/Kiroku-Portable.zip`).
 
 > [!NOTE]
 > El binario auxiliar `tools/node.exe` (opcional para resolución avanzada de scripts en `yt-dlp`) está excluido de Git por tamaño; si está presente en `tools/`, PyInstaller lo incluye automáticamente.

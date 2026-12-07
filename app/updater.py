@@ -14,12 +14,12 @@ import urllib.request
 from pathlib import Path
 from typing import Any, Dict, Optional, Tuple
 
-APP_VERSION = "2.1.1"
+APP_VERSION = "2.2.4"
 APP_REPO = "maito187/kiroku"
 RELEASES_API = f"https://api.github.com/repos/{APP_REPO}/releases/latest"
 RELEASES_LATEST_WEB = f"https://github.com/{APP_REPO}/releases/latest"
 ALLOWED_DOWNLOAD_PREFIX = f"https://github.com/{APP_REPO}/releases/download/"
-INSTALLER_ASSET_NAME = "DocuMorphPro-Setup.exe"
+INSTALLER_ASSET_NAME = "Kiroku-Setup.exe"
 APK_ASSET_NAME = "Kiroku-Android.apk"
 MIN_INSTALLER_BYTES = 100_000
 MAX_INSTALLER_BYTES = 400 * 1024 * 1024
@@ -74,7 +74,7 @@ def _probe_asset_size(url: str, timeout: float = 8.0) -> int:
     req = urllib.request.Request(
         url,
         method="HEAD",
-        headers={"User-Agent": f"DocuMorphPro/{APP_VERSION}"},
+        headers={"User-Agent": f"Kiroku/{APP_VERSION}"},
     )
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
@@ -90,7 +90,7 @@ def _fetch_release_via_redirect(timeout: float = 10.0) -> Dict[str, Any]:
     req = urllib.request.Request(
         RELEASES_LATEST_WEB,
         method="HEAD",
-        headers={"User-Agent": f"DocuMorphPro/{APP_VERSION}"},
+        headers={"User-Agent": f"Kiroku/{APP_VERSION}"},
     )
     location = ""
     try:
@@ -133,7 +133,7 @@ def fetch_latest_release(timeout: float = 12.0) -> Dict[str, Any]:
         RELEASES_API,
         headers={
             "Accept": "application/vnd.github+json",
-            "User-Agent": f"DocuMorphPro/{APP_VERSION}",
+            "User-Agent": f"Kiroku/{APP_VERSION}",
         },
     )
     try:
@@ -188,7 +188,7 @@ def _sha256_file(path: Path) -> str:
 
 
 def _update_dir() -> Path:
-    target = Path(tempfile.gettempdir()) / "DocuMorphPro-Update"
+    target = Path(tempfile.gettempdir()) / "Kiroku-Update"
     target.mkdir(parents=True, exist_ok=True)
     for entry in target.iterdir():
         if entry.is_file():
@@ -200,7 +200,7 @@ def _update_dir() -> Path:
 
 
 def download_and_launch_installer(exit_callback=None) -> Dict[str, Any]:
-    """Descarga DocuMorphPro-Setup.exe, verifica tamaño y SHA-256 y ejecuta la actualización."""
+    """Descarga Kiroku-Setup.exe, verifica tamaño y SHA-256 y ejecuta la actualización."""
     if sys.platform != "win32" or os.environ.get("RENDER"):
         raise RuntimeError("La instalación automática solo está disponible en Windows local.")
 
@@ -226,13 +226,13 @@ def download_and_launch_installer(exit_callback=None) -> Dict[str, Any]:
         raise RuntimeError("Tamaño del instalador publicado inválido.")
 
     expected_sha256 = parse_sha256_digest(asset.get("digest"))
-    target_path = _update_dir() / f"DocuMorphPro-Setup-{latest}.exe"
+    target_path = _update_dir() / f"Kiroku-Setup-{latest}.exe"
 
     last_exc: Optional[Exception] = None
     for _attempt in range(2):
         req = urllib.request.Request(
             download_url,
-            headers={"User-Agent": f"DocuMorphPro/{APP_VERSION}"},
+            headers={"User-Agent": f"Kiroku/{APP_VERSION}"},
         )
         try:
             with urllib.request.urlopen(req, timeout=300) as resp, open(target_path, "wb") as out:

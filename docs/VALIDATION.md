@@ -1,6 +1,6 @@
 # Pruebas y validación
 
-## Suites ejecutadas (v2.2.3)
+## Suites ejecutadas (v2.2.4)
 
 1. **Motor Android WebView offline (`tests/android_offline.test.cjs`)**
    ```powershell
@@ -24,10 +24,11 @@
 3. **Compilación Android Release, Lint y Firma**
    ```powershell
    gradle :app:lintRelease :app:assembleRelease --no-daemon
-   apksigner.bat verify --verbose artifacts\Kiroku-Android-v2.2.3.apk
+   apksigner.bat verify --verbose artifacts\Kiroku-Android-v2.2.4.apk
    ```
    - `lintRelease`: **0 errores**, 8 advertencias.
-   - APK universal firmado generado en `artifacts/Kiroku-Android-v2.2.3.apk` (`219,782,548` bytes · `209.6 MB`), verificado con esquema v2.
+   - APK universal firmado generado en `artifacts/Kiroku-Android-v2.2.4.apk` (`219,782,548` bytes · `209.6 MB`), verificado con esquema v2.
+   - Instalador Windows generado en `artifacts/Kiroku-Setup.exe` (`134,535,927` bytes · `128.3 MB`).
 
 ## Limitación de validación pendiente
 

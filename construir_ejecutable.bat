@@ -1,6 +1,6 @@
 @echo off
 setlocal
-title Compilando DocuMorph Pro
+title Compilando Kiroku
 cd /d "%~dp0"
 
 if exist ".venv\Scripts\python.exe" goto entorno_local
@@ -37,17 +37,16 @@ echo [INFO] Instalando las dependencias de escritorio en el mismo Python...
 "%PYTHON_EXE%" %PYTHON_ARGS% -m pip install -r requirements-desktop.txt
 if errorlevel 1 goto error_dependencias
 
-echo [INFO] Empaquetando DocuMorph Pro. Cierra la aplicacion antes de compilar.
-"%PYTHON_EXE%" %PYTHON_ARGS% -m PyInstaller --noconfirm --clean DocuMorphPro.spec
+echo [INFO] Empaquetando Kiroku. Cierra la aplicacion antes de compilar.
+"%PYTHON_EXE%" %PYTHON_ARGS% -m PyInstaller --noconfirm --clean Kiroku.spec
 if errorlevel 1 goto error_compilacion
 
-rem Asegurar que la distribucion no contenga ningun archivo personal o temporal
-if exist "dist\DocuMorphPro\uploads" rd /s /q "dist\DocuMorphPro\uploads"
-if exist "dist\DocuMorphPro\converted_files" rd /s /q "dist\DocuMorphPro\converted_files"
+if exist "dist\Kiroku\uploads" rd /s /q "dist\Kiroku\uploads"
+if exist "dist\Kiroku\converted_files" rd /s /q "dist\Kiroku\converted_files"
 
 echo.
-echo [OK] Aplicacion creada en dist\DocuMorphPro\DocuMorphPro.exe
-echo Para trasladarla, copia la carpeta completa dist\DocuMorphPro (esta 100%% limpia).
+echo [OK] Aplicacion creada en dist\Kiroku\Kiroku.exe
+echo Para trasladarla, copia la carpeta completa dist\Kiroku (esta 100%% limpia).
 pause
 exit /b 0
 

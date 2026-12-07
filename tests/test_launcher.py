@@ -27,8 +27,8 @@ class LauncherTests(unittest.TestCase):
         self.assertFalse(self.check_health({'status': 'ok'}))
         self.assertFalse(self.check_health({'status': 'ok', 'app': 'Another app'}))
         self.assertFalse(self.check_health(['ok']))
-        self.assertFalse(self.check_health({'status': 'ok', 'app': 'DocuMorph Pro'}, 503))
-        self.assertTrue(self.check_health({'status': 'ok', 'app': 'DocuMorph Pro'}))
+        self.assertFalse(self.check_health({'status': 'ok', 'app': 'Kiroku'}, 503))
+        self.assertTrue(self.check_health({'status': 'ok', 'app': 'Kiroku'}))
 
     def test_malformed_health_is_not_an_instance(self):
         response = self.response(None)

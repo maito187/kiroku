@@ -88,8 +88,8 @@ async def lifespan(application):
 APP_EXIT_HANDLER = None
 
 app = FastAPI(
-    title="DocuMorph Pro",
-    description="Conversor profesional y privado de PDF a documentos Word (.docx)",
+    title="Kiroku",
+    description="Suite privada de PDF, Word, imágenes y descarga multimedia",
     version=APP_VERSION,
     lifespan=lifespan,
 )
@@ -355,13 +355,13 @@ class PDFToImagesRequest(BaseModel):
 
 @app.get("/healthz")
 async def health_check():
-    return {"status": "ok", "app": "DocuMorph Pro"}
+    return {"status": "ok", "app": "Kiroku"}
 
 
 @app.get("/api/app-info")
 async def app_info():
     return {
-        "app": "DocuMorph Pro",
+        "app": "Kiroku",
         "version": APP_VERSION,
         "repo": APP_REPO,
         "releases_url": f"https://github.com/{APP_REPO}/releases",

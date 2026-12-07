@@ -4,8 +4,8 @@
   <p><strong>Suite privada de PDF, Word, imágenes y descarga multimedia para Windows y Android</strong></p>
 
   <p>
-    <img src="https://img.shields.io/badge/Android-2.2.3-3ddc84?style=flat-square&logo=android&logoColor=white" alt="Android APK 2.2.3" />
-    <img src="https://img.shields.io/badge/Desktop-2.1.1-0078ff?style=flat-square" alt="Desktop 2.1.1" />
+    <img src="https://img.shields.io/badge/version-2.2.4-0078ff?style=flat-square" alt="Versión 2.2.4" />
+    <img src="https://img.shields.io/badge/Android-2.2.4-3ddc84?style=flat-square&logo=android&logoColor=white" alt="Android APK 2.2.4" />
     <img src="https://img.shields.io/badge/Python-FastAPI%20%2B%20PyMuPDF-3776ab?style=flat-square&logo=python&logoColor=white" alt="Python + FastAPI" />
     <img src="https://img.shields.io/badge/Platform-Windows%20x64%20%7C%20Android-0078d4?style=flat-square" alt="Windows x64 | Android" />
     <img src="https://img.shields.io/badge/License-Apache--2.0-61d19b?style=flat-square" alt="Apache-2.0" />
@@ -13,7 +13,7 @@
 </div>
 
 > [!NOTE]
-> **Aplicación móvil Android `v2.2.3` (Kiroku) y edición escritorio Windows `v2.1.1`.** Procesamiento local privado sin cuentas, telemetría ni servidores PC para documentos móviles. Consulta el [estado detallado](docs/STATUS.md), la [guía Android offline](docs/ANDROID_OFFLINE.md) y el [informe de validación](docs/VALIDATION.md).
+> **Kiroku `v2.2.4` para escritorio Windows, web local/Render y aplicación móvil Android (APK).** Procesamiento local privado sin cuentas, telemetría ni servidores PC para documentos móviles. Consulta el [estado detallado](docs/STATUS.md), la [guía Android offline](docs/ANDROID_OFFLINE.md) y el [informe de validación](docs/VALIDATION.md).
 
 ---
 
@@ -34,15 +34,15 @@
 
 ## Inicio rápido
 
-### Windows (Instalador)
+### Windows (Instalador · Kiroku v2.2.4)
 
-1. Descarga **`DocuMorphPro-Setup.exe`** desde [**Releases**](../../releases/latest) e instálalo (creará automáticamente el acceso directo **DocuMorph Pro** en tu Escritorio y Menú Inicio).
-2. Ejecuta **DocuMorph Pro**. La ventana nativa inicia el servidor local aislado en `127.0.0.1` y limpia archivos temporales automáticamente.
-3. Usa el botón de versión en la cabecera para comprobar nuevas versiones publicadas en GitHub Releases.
+1. Descarga **`Kiroku-Setup.exe`** desde [**Releases**](../../releases/latest) e instálalo (creará automáticamente el acceso directo **Kiroku** en tu Escritorio y Menú Inicio, reemplazando versiones previas).
+2. Ejecuta **Kiroku**. La ventana nativa inicia el servidor local aislado en `127.0.0.1` y limpia archivos temporales automáticamente.
+3. Usa el botón de actualización en la cabecera para comprobar nuevas versiones publicadas en GitHub Releases.
 
-### Android (Teléfonos · Kiroku v2.2.3)
+### Android (Teléfonos · Kiroku v2.2.4)
 
-1. Descarga **`Kiroku-Android.apk`** desde [**Releases**](../../releases/latest) o copia **`artifacts/Kiroku-Android-v2.2.3.apk`** a tu teléfono (Android 7.0+ / `minSdk 24`).
+1. Descarga **`Kiroku-Android.apk`** desde [**Releases**](../../releases/latest) o copia **`artifacts/Kiroku-Android-v2.2.4.apk`** a tu teléfono (Android 7.0+ / `minSdk 24`).
 2. En tu teléfono Android, abre el APK y permite instalar desde tu navegador o gestor de archivos.
 3. Todas las herramientas de PDF, Word (`.docx`), **OCR local (Español/Inglés)** e imágenes funcionan **100% sin conexión desde la primera apertura**. Las descargas de video/MP3 se ejecutan directamente en Android mediante un servicio en segundo plano con notificación y cancelación.
 
@@ -66,8 +66,8 @@ PROYECTO/
 ├── scripts/                        # Entorno, empaquetado Windows y utilidades de build
 ├── tests/                          # Suite de pruebas unitarias, API y regresiones
 ├── run.py                          # Lanzador nativo de escritorio (pywebview / navegador)
-├── DocuMorphPro.spec               # Especificación de empaquetado PyInstaller
-└── installer/DocuMorphPro.iss      # Script de instalador Inno Setup para Windows
+├── Kiroku.spec                     # Especificación de empaquetado PyInstaller
+└── installer/Kiroku.iss            # Script de instalador Inno Setup para Windows
 ```
 
 ---

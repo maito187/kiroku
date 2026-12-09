@@ -5180,3 +5180,17 @@ button:disabled { opacity: 0.6; cursor: wait; }
     .header-container { flex-wrap: wrap; }
     .header-nav { order: 3; flex-basis: 100%; justify-content: flex-start; }
 }
+
+/* v2.2.6b · pestañas sin recortes */
+.header-nav {
+    flex: 0 1 auto;
+    margin: 0 auto;
+    justify-content: flex-start;
+}
+.header-nav .nav-btn { padding: 0 10px; font-size: 0.78rem; gap: 5px; }
+.header-container { gap: 12px; }
+@media (max-width: 1440px) {
+    .brand-subtitle { display: none; }
+    .header-actions .action-btn span:not(.history-counter):not(.update-status-dot) { display: none; }
+    .header-actions .action-btn { width: 36px; padding: 0; justify-content: center; }
+}

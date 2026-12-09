@@ -5119,3 +5119,64 @@ button:disabled { opacity: 0.6; cursor: wait; }
 
 
 
+
+
+/* ============================================================
+   v2.2.6 · Cabecera Kiroku corregida (logo cuadrado, sin cortes)
+   ============================================================ */
+.app-header { padding: 8px 20px; }
+.header-container { gap: 16px; min-height: 52px; }
+.brand { flex: 0 0 auto; gap: 12px; min-width: 0; }
+.logo-wrapper {
+    flex: 0 0 40px;
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px;
+    aspect-ratio: 1 / 1;
+}
+.brand-logo {
+    display: block;
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: 11px;
+    padding: 2px;
+    object-fit: contain;
+}
+.logo-pulse { border-radius: 13px; }
+.brand-text { line-height: 1.15; min-width: 0; }
+.brand-title { font-size: 1.25rem; line-height: 1.1; }
+.brand-subtitle {
+    font-size: 0.72rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 210px;
+}
+.header-nav {
+    flex: 1 1 auto;
+    min-width: 0;
+    justify-content: center;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 12px;
+    background: rgba(148, 163, 184, 0.08);
+    border: 1px solid var(--border-subtle);
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+.header-nav::-webkit-scrollbar { display: none; }
+.header-nav .nav-btn { height: 34px; padding: 0 12px; flex: 0 0 auto; }
+.header-actions { flex: 0 0 auto; display: flex; align-items: center; gap: 8px; }
+.header-actions .action-btn,
+.header-actions .theme-toggle-btn { height: 36px; white-space: nowrap; }
+.btn-header-update { width: 36px; padding: 0 !important; justify-content: center; position: relative; }
+
+@media (max-width: 1280px) {
+    .brand-subtitle { display: none; }
+    .header-actions .action-btn span:not(.history-counter):not(.update-status-dot) { display: none; }
+    .header-actions .action-btn { width: 36px; padding: 0; justify-content: center; }
+}
+@media (max-width: 900px) {
+    .header-container { flex-wrap: wrap; }
+    .header-nav { order: 3; flex-basis: 100%; justify-content: flex-start; }
+}

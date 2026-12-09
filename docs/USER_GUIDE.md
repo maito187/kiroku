@@ -1,4 +1,4 @@
-# Manual de usuario (Kiroku v2.2.5)
+# Manual de usuario (Kiroku v2.2.6)
 
 ## 1. Windows (Escritorio)
 
@@ -10,7 +10,7 @@
 
 1. Descarga `Kiroku-Android.apk` desde Releases e instálalo en tu teléfono.
 2. Funciona de manera autónoma en tu dispositivo sin servidor PC:
-   - **Sin conexión:** PDF a Word, **OCR local offline (Español/Inglés)**, Unir, Dividir, **Rotar y Ordenar PDF**, **Marca de agua y Numerar**, **Recortar márgenes PDF**, Editar PDF (zoom, trazos, firma, rotación y reordenamiento), Comprimir PDF, PDF ↔ Imágenes, Redimensionar/Recortar, `.ICO`, conversor de formatos y Quitar Fondo por color.
+   - **Sin conexión:** PDF a Word, **OCR local offline (Español/Inglés)**, Unir, Dividir, **Rotar y Ordenar PDF**, **Marca de agua y Numerar**, **Recortar márgenes PDF**, **Comparar 2 PDFs**, **Reparar PDF**, Editar PDF (zoom, trazos, firma, rotación y reordenamiento), Comprimir PDF, PDF ↔ Imágenes, Redimensionar/Recortar, `.ICO`, conversor de formatos y Quitar Fondo por color.
    - **Con Internet directo en el teléfono:** Descargas MP4/MP3 en segundo plano (YouTube, TikTok, Instagram y Facebook públicos).
 3. Los archivos guardados quedan disponibles en **Archivos** (`Descargas/Kiroku`) listos para abrir o compartir.
 

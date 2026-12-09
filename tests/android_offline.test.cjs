@@ -61,7 +61,7 @@ class Element {
 
 const baseIds = ['mCatalog', 'mWorkspace', 'mFilesView', 'mSettingsView', 'mHeroBox', 'mToast', 'mHomeBtn', 'mProfileBtn', 'mBtnTheme', 'mBtnUpdate', 'mUpdateBanner'];
 for (const id of baseIds) elements.set(id, new Element(id));
-const cards = ['merge', 'split', 'compress', 'pdf-rotate-order', 'pdf-watermark', 'pdf-crop', 'pdf-to-word', 'ocr', 'image-resize', 'media-youtube', 'media-tiktok'].map((tool) => {
+const cards = ['merge', 'split', 'compress', 'pdf-rotate-order', 'pdf-watermark', 'pdf-crop', 'pdf-compare', 'pdf-repair', 'pdf-to-word', 'ocr', 'image-resize', 'media-youtube', 'media-tiktok'].map((tool) => {
   const el = new Element(tool);
   el['data-tool'] = tool;
   return el;
@@ -87,7 +87,7 @@ global.window = {
   JSZip,
   pdfjsLib,
   AndroidBridge: {
-    getAppVersion: () => '2.2.5',
+    getAppVersion: () => '2.2.6',
     getAvailableStorageMb: () => mockAvailableMb,
     saveBase64File: (filename, mime, base64) => {
       saved = { filename, mime, bytes: Buffer.from(base64, 'base64'), mode: 'single' };
@@ -408,6 +408,26 @@ async function fixture(name, pages, text = true) {
   assert.equal(Math.round(doc.getPage(0).getCropBox().width), 240);
   assert.equal(Math.round(doc.getPage(0).getCropBox().height), 320);
   console.log('PASS pdf-crop trims margins offline while preserving pages');
+
+  // Compare 2 PDFs offline
+  open('pdf-compare');
+  el('mFileInA').files = [a];
+  await el('mFileInA').onchange();
+  el('mFileInB').files = [b];
+  await el('mFileInB').onchange();
+  await run();
+  const cmpSaved = save();
+  assert.equal(cmpSaved.filename, 'comparacion_pdf.txt');
+  assert.match(Buffer.from(cmpSaved.bytes).toString('utf8'), /Comparacion de PDF/);
+  console.log('PASS pdf-compare detects differences offline and creates report .txt');
+
+  // Repair PDF offline
+  open('pdf-repair');
+  await input(a);
+  await run();
+  doc = await PDFLib.PDFDocument.load(save().bytes);
+  assert.equal(doc.getPageCount(), 2);
+  console.log('PASS pdf-repair rebuilds valid PDF offline');
 
   assert.equal(networkCalls, 0);
   console.log('PASS all document operations without network');

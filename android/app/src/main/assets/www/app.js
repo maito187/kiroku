@@ -4,7 +4,7 @@
 (() => {
     const H = window.KirokuHelpers || {};
     const REPO = 'maito187/kiroku';
-    const APP_VERSION = (window.AndroidBridge && window.AndroidBridge.getAppVersion?.()) || '2.2.5';
+    const APP_VERSION = (window.AndroidBridge && window.AndroidBridge.getAppVersion?.()) || '2.2.6';
     const CHUNK_THRESHOLD = 1.5 * 1024 * 1024;
     const CHUNK_SLICE_BYTES = 524286; // múltiplo de 3 para chunks Base64 limpios
 
@@ -984,6 +984,8 @@
         if (tool === 'pdf-rotate-order') return renderPdfRotateOrder(header);
         if (tool === 'pdf-watermark') return renderPdfWatermark(header);
         if (tool === 'pdf-crop') return renderPdfCrop(header);
+        if (tool === 'pdf-compare') return renderPdfCompare(header);
+        if (tool === 'pdf-repair') return renderPdfRepair(header);
         if (tool === 'images-to-pdf') return renderImagesToPdf(header);
         if (tool === 'pdf-to-images') return renderPdfToImages(header);
         if (tool === 'pdf-to-word') return renderPdfToWord(header);
@@ -1213,6 +1215,183 @@
                 showToolError(friendlyPdfError(e));
             } finally {
                 btn.disabled = false; btn.textContent = 'Recortar PDF';
+            }
+        };
+    }
+
+    function renderPdfCompare(header) {
+        let fileA = null, fileB = null;
+        workspaceEl.innerHTML = `${header}
+            <div class="m-panel">
+                <h2>Comparar 2 PDFs</h2>
+                <p class="m-panel-desc">Compara el texto página por página sin conexión y genera un informe .txt.</p>
+                ${helpBannerHtml('Compara el texto extraíble de ambos PDFs localmente. Los documentos escaneados sin capa de texto requieren aplicar OCR primero.')}
+                <input type="file" id="mFileInA" accept=".pdf,application/pdf" hidden>
+                <input type="file" id="mFileInB" accept=".pdf,application/pdf" hidden>
+                <button type="button" class="m-pick-btn" id="mPickBtnA">+ Seleccionar PDF A (original)</button>
+                <div id="mPickedNameA" class="m-panel-desc"></div>
+                <button type="button" class="m-pick-btn" id="mPickBtnB" style="margin-top:8px;">+ Seleccionar PDF B (nuevo)</button>
+                <div id="mPickedNameB" class="m-panel-desc"></div>
+                <button type="button" class="m-primary-btn" id="mRunBtn">Comparar documentos</button>
+                <div class="m-progress-bar" id="mProgWrap" style="display:none;"><div id="mProgFill"></div></div>
+                <pre id="mDiffPreview" class="m-panel-desc" style="display:none;white-space:pre-wrap;background:rgba(15,23,42,0.55);padding:10px;border-radius:10px;max-height:200px;overflow:auto;font-size:12px;"></pre>
+                <div id="mErr" class="m-error-box" style="display:none;"></div>
+                <div id="mRes"></div>
+            </div>`;
+        bindBack();
+        const bindFile = (btnId, inId, lblId, assign) => {
+            const inp = document.getElementById(inId);
+            document.getElementById(btnId).onclick = () => inp.click();
+            inp.onchange = () => {
+                clearToolError();
+                const f = inp.files?.[0] || null;
+                const lbl = document.getElementById(lblId);
+                if (!f) return;
+                try {
+                    validatePickedFile(f, 'pdf');
+                    lbl.textContent = `${f.name} (${formatBytes(f.size)})`;
+                    assign(f);
+                } catch (e) {
+                    lbl.textContent = ''; inp.value = ''; assign(null);
+                    showToolError(e.message);
+                }
+            };
+        };
+        bindFile('mPickBtnA', 'mFileInA', 'mPickedNameA', f => { fileA = f; });
+        bindFile('mPickBtnB', 'mFileInB', 'mPickedNameB', f => { fileB = f; });
+
+        document.getElementById('mRunBtn').onclick = async () => {
+            if (!fileA || !fileB) return showToolError('Selecciona los dos archivos PDF para comparar.');
+            const btn = document.getElementById('mRunBtn');
+            const progWrap = document.getElementById('mProgWrap');
+            const progFill = document.getElementById('mProgFill');
+            const prevEl = document.getElementById('mDiffPreview');
+            btn.disabled = true; btn.textContent = 'Comparando...';
+            progWrap.style.display = 'block'; progFill.style.width = '10%';
+            prevEl.style.display = 'none';
+            let docA = null, docB = null;
+            try {
+                docA = await openPdfJs(new Uint8Array(await fileA.arrayBuffer()));
+                docB = await openPdfJs(new Uint8Array(await fileB.arrayBuffer()));
+                const maxP = Math.max(docA.numPages, docB.numPages);
+                const report = [
+                    'Comparacion de PDF — Kiroku Android',
+                    `Archivo A: ${fileA.name} (${docA.numPages} paginas)`,
+                    `Archivo B: ${fileB.name} (${docB.numPages} paginas)`,
+                    '============================================================',
+                    '',
+                ];
+                const changed = [];
+                const previewLines = [];
+                for (let p = 1; p <= maxP; p++) {
+                    progFill.style.width = `${Math.min(95, Math.round((p / maxP) * 90))}%`;
+                    const txtA = p <= docA.numPages ? extractStructuredPageLines((await (await docA.getPage(p)).getTextContent()).items) : '';
+                    const txtB = p <= docB.numPages ? extractStructuredPageLines((await (await docB.getPage(p)).getTextContent()).items) : '';
+                    if (txtA !== txtB) {
+                        changed.push(p);
+                        const linesA = txtA ? txtA.split('\n') : [];
+                        const linesB = txtB ? txtB.split('\n') : [];
+                        const setA = new Set(linesA), setB = new Set(linesB);
+                        report.push(`--- Pagina ${p} ---`);
+                        linesA.filter(l => !setB.has(l)).forEach(l => {
+                            report.push(`- ${l}`);
+                            if (previewLines.length < 16) previewLines.push(`Pag. ${p} - ${l.slice(0, 90)}`);
+                        });
+                        linesB.filter(l => !setA.has(l)).forEach(l => {
+                            report.push(`+ ${l}`);
+                            if (previewLines.length < 16) previewLines.push(`Pag. ${p} + ${l.slice(0, 90)}`);
+                        });
+                        report.push('');
+                    }
+                }
+                if (!changed.length) report.push('Sin diferencias de texto detectadas entre ambos documentos.');
+                progFill.style.width = '100%';
+                prevEl.textContent = previewLines.length ? previewLines.join('\n') : 'Documentos idénticos en texto extraíble.';
+                prevEl.style.display = 'block';
+                const bytes = new TextEncoder().encode(report.join('\n'));
+                lastResult = { filename: 'comparacion_pdf.txt', mime: 'text/plain', bytes };
+                renderResultCard('mRes', changed.length ? `${changed.length} páginas con cambios (pág. ${changed.join(', ')})` : 'Sin diferencias de texto');
+                showToast('¡Comparación lista!');
+            } catch (e) {
+                showToolError(friendlyPdfError(e));
+            } finally {
+                try { await docA?.destroy?.(); } catch {}
+                try { await docB?.destroy?.(); } catch {}
+                btn.disabled = false; btn.textContent = 'Comparar documentos';
+            }
+        };
+    }
+
+    function renderPdfRepair(header) {
+        let pdfFile = null;
+        workspaceEl.innerHTML = `${header}
+            <div class="m-panel">
+                <h2>Reparar PDF</h2>
+                <p class="m-panel-desc">Reconstruye referencias internas dañadas y limpia objetos rotos sin conexión.</p>
+                ${helpBannerHtml('Intenta primero reconstrucción estructural manteniendo texto y vectores. Si el archivo tiene daños graves, recupera las páginas legibles como respaldo visual.')}
+                <input type="file" id="mFileIn" accept=".pdf,application/pdf" hidden>
+                <button type="button" class="m-pick-btn" id="mPickBtn">+ Seleccionar PDF</button>
+                <div id="mPickedName" class="m-panel-desc"></div>
+                <button type="button" class="m-primary-btn" id="mRunBtn">Reparar PDF</button>
+                <div class="m-progress-bar" id="mProgWrap" style="display:none;"><div id="mProgFill"></div></div>
+                <div id="mErr" class="m-error-box" style="display:none;"></div>
+                <div id="mRes"></div>
+            </div>`;
+        bindBack();
+        bindSinglePdfPicker(f => { pdfFile = f; });
+        document.getElementById('mRunBtn').onclick = async () => {
+            if (!pdfFile) return showToolError('Selecciona un PDF válido primero.');
+            const btn = document.getElementById('mRunBtn');
+            const progWrap = document.getElementById('mProgWrap');
+            const progFill = document.getElementById('mProgFill');
+            btn.disabled = true; btn.textContent = 'Reparando...';
+            progWrap.style.display = 'block'; progFill.style.width = '20%';
+            const raw = new Uint8Array(await pdfFile.arrayBuffer());
+            const stem = pdfFile.name.replace(/\.pdf$/i, '');
+            let fallbackPdf = null;
+            try {
+                try {
+                    const src = await window.PDFLib.PDFDocument.load(raw, { updateMetadata: false });
+                    const out = await window.PDFLib.PDFDocument.create();
+                    const copied = await out.copyPages(src, src.getPageIndices());
+                    copied.forEach(p => out.addPage(p));
+                    const bytes = await out.save();
+                    const count = await verifyPdfOutput(bytes);
+                    progFill.style.width = '100%';
+                    lastResult = { filename: `${stem}_reparado.pdf`, mime: 'application/pdf', bytes };
+                    renderResultCard('mRes', `Estructura reconstruida · ${count} páginas`);
+                    showToast('¡PDF reparado!');
+                    return;
+                } catch (structErr) {
+                    if (/password|encrypt/i.test(String(structErr?.message || ''))) throw structErr;
+                    fallbackPdf = await openPdfJs(raw);
+                    const out = await window.PDFLib.PDFDocument.create();
+                    for (let p = 1; p <= fallbackPdf.numPages; p++) {
+                        progFill.style.width = `${Math.min(95, Math.round((p / fallbackPdf.numPages) * 90))}%`;
+                        const page = await fallbackPdf.getPage(p);
+                        const vp = page.getViewport({ scale: 150 / 72 });
+                        const c = document.createElement('canvas');
+                        c.width = Math.max(1, Math.round(vp.width));
+                        c.height = Math.max(1, Math.round(vp.height));
+                        await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+                        const jpg = await out.embedJpg(canvasToBytes(c, 'image/jpeg', 0.90));
+                        c.width = c.height = 0;
+                        const origVp = page.getViewport({ scale: 1 });
+                        const newPage = out.addPage([origVp.width, origVp.height]);
+                        newPage.drawImage(jpg, { x: 0, y: 0, width: origVp.width, height: origVp.height });
+                    }
+                    const bytes = await out.save();
+                    const count = await verifyPdfOutput(bytes);
+                    progFill.style.width = '100%';
+                    lastResult = { filename: `${stem}_recuperado.pdf`, mime: 'application/pdf', bytes };
+                    renderResultCard('mRes', `Recuperación visual · ${count} páginas`);
+                    showToast('¡Páginas recuperadas!');
+                }
+            } catch (e) {
+                showToolError(friendlyPdfError(e));
+            } finally {
+                try { await fallbackPdf?.destroy?.(); } catch {}
+                btn.disabled = false; btn.textContent = 'Reparar PDF';
             }
         };
     }

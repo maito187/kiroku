@@ -29,7 +29,11 @@ from app.file_utils import reserve_unique_path, sanitize_filename
 from app.image_tools import convert_to_ico, convert_image_format, remove_background
 from app.pdf_merge import merge_pdfs
 from app.pdf_editor import inspect_editor_page, render_editor_page, edit_pdf
-from app.pdf_tools import split_pdf, compress_pdf, pdf_to_images, images_to_pdf
+from app.pdf_tools import (
+    split_pdf, compress_pdf, pdf_to_images, images_to_pdf,
+    rotate_pdf, watermark_pdf, number_pages_pdf, protect_pdf,
+    unlock_pdf, reorder_pdf, crop_pdf, repair_pdf, compare_pdf,
+)
 from app.updater import (
     APP_VERSION,
     APP_REPO,
@@ -103,7 +107,9 @@ async def disable_frontend_cache(request: Request, call_next):
     response = await call_next(request)
     path = request.url.path.lower()
     if path == "/" or path.endswith((".html", ".js", ".css", "/assets/logo.png", "/assets/favicon.ico")):
-        response.headers["Cache-Control"] = "no-store, max-age=0"
+        response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+        response.headers["Pragma"] = "no-cache"
+        response.headers["Expires"] = "0"
     return response
 
 
@@ -345,6 +351,56 @@ class PDFToImagesRequest(BaseModel):
     file_id: str = Field(min_length=1, max_length=128)
     image_format: Literal["jpg", "png"] = "jpg"
     dpi: int = Field(default=150, ge=72, le=300, strict=True)
+    page_range: Optional[str] = Field(default=None, max_length=200)
+    custom_name: Optional[str] = Field(default=None, max_length=180)
+
+
+class RotatePDFRequest(BaseModel):
+    file_id: str = Field(min_length=1, max_length=128)
+    angle: Literal[90, 180, 270] = 90
+    page_range: Optional[str] = Field(default=None, max_length=200)
+    custom_name: Optional[str] = Field(default=None, max_length=180)
+
+
+class WatermarkPDFRequest(BaseModel):
+    file_id: str = Field(min_length=1, max_length=128)
+    text: str = Field(min_length=1, max_length=120)
+    opacity: float = Field(default=0.25, ge=0.05, le=0.95, allow_inf_nan=False)
+    font_size: int = Field(default=44, ge=8, le=140, strict=True)
+    position: Literal["diagonal", "center", "top", "bottom"] = "diagonal"
+    color_hex: str = Field(default="#64748b", pattern=r"^#[0-9a-fA-F]{6}$")
+    page_range: Optional[str] = Field(default=None, max_length=200)
+    custom_name: Optional[str] = Field(default=None, max_length=180)
+
+
+class PageNumbersPDFRequest(BaseModel):
+    file_id: str = Field(min_length=1, max_length=128)
+    position: Literal["bottom-right", "bottom-center", "bottom-left", "top-right", "top-center", "top-left"] = "bottom-right"
+    start_num: int = Field(default=1, ge=1, le=99999, strict=True)
+    label_format: Literal["X", "X / Y", "Página X de Y"] = "X / Y"
+    page_range: Optional[str] = Field(default=None, max_length=200)
+    custom_name: Optional[str] = Field(default=None, max_length=180)
+
+
+class ProtectPDFRequest(BaseModel):
+    file_id: str = Field(min_length=1, max_length=128)
+    password: str = Field(min_length=4, max_length=128)
+    owner_password: Optional[str] = Field(default=None, max_length=128)
+    custom_name: Optional[str] = Field(default=None, max_length=180)
+
+
+class ReorderPDFRequest(BaseModel):
+    file_id: str = Field(min_length=1, max_length=128)
+    page_order: str = Field(min_length=1, max_length=400)
+    custom_name: Optional[str] = Field(default=None, max_length=180)
+
+
+class CropPDFRequest(BaseModel):
+    file_id: str = Field(min_length=1, max_length=128)
+    top_pct: float = Field(default=5.0, ge=0.0, le=40.0, allow_inf_nan=False)
+    right_pct: float = Field(default=5.0, ge=0.0, le=40.0, allow_inf_nan=False)
+    bottom_pct: float = Field(default=5.0, ge=0.0, le=40.0, allow_inf_nan=False)
+    left_pct: float = Field(default=5.0, ge=0.0, le=40.0, allow_inf_nan=False)
     page_range: Optional[str] = Field(default=None, max_length=200)
     custom_name: Optional[str] = Field(default=None, max_length=180)
 
@@ -654,7 +710,9 @@ def pdf_tool_result(output_path, stats):
         "operations_applied", "redactions_applied", "text_replacements", "edited_pages",
         "source_pages", "files_created", "mode", "original_size", "saved_bytes",
         "saved_percent", "level", "images_created", "format", "dpi",
-        "images_included", "page_size",
+        "images_included", "page_size", "rotated_pages", "angle", "watermarked_pages",
+        "numbered_pages", "protected", "was_encrypted", "order", "cropped_pages",
+        "repaired", "pages_a", "pages_b", "changed_pages", "identical", "preview_diffs",
     )
     return {
         "status": "success",
@@ -860,6 +918,174 @@ async def api_images_to_pdf(
                     os.remove(path)
 
 
+async def _run_uploaded_pdf_op(
+    file_id: str,
+    request: Request,
+    response: Response,
+    default_suffix: str,
+    custom_name: Optional[str],
+    worker,
+    *args,
+    error_detail: str = "No se pudo procesar el PDF.",
+):
+    session_id = get_or_create_session(request, response)
+    source = owned_uploaded_pdf(file_id, session_id)
+    _, user_converted = get_session_dirs(session_id)
+    stem = os.path.splitext(source["original_name"])[0]
+    filename = sanitize_filename(custom_name or f"{stem}{default_suffix}", fallback_ext=".pdf")
+    try:
+        output_path, stats = await run_heavy(worker, source["path"], user_converted, *args, filename)
+        return pdf_tool_result(output_path, stats)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=error_detail) from exc
+
+
+@app.post("/api/pdf/rotate")
+async def api_rotate_pdf(req: RotatePDFRequest, request: Request, response: Response):
+    return await _run_uploaded_pdf_op(
+        req.file_id, request, response, "_rotado.pdf", req.custom_name,
+        rotate_pdf, req.angle, req.page_range,
+        error_detail="No se pudo rotar el PDF.",
+    )
+
+
+@app.post("/api/pdf/watermark")
+async def api_watermark_pdf(req: WatermarkPDFRequest, request: Request, response: Response):
+    return await _run_uploaded_pdf_op(
+        req.file_id, request, response, "_marca_agua.pdf", req.custom_name,
+        watermark_pdf, req.text, req.opacity, req.font_size, req.position, req.color_hex, req.page_range,
+        error_detail="No se pudo añadir la marca de agua.",
+    )
+
+
+@app.post("/api/pdf/page-numbers")
+async def api_page_numbers_pdf(req: PageNumbersPDFRequest, request: Request, response: Response):
+    return await _run_uploaded_pdf_op(
+        req.file_id, request, response, "_numerado.pdf", req.custom_name,
+        number_pages_pdf, req.position, req.start_num, req.label_format, req.page_range,
+        error_detail="No se pudieron añadir los números de página.",
+    )
+
+
+@app.post("/api/pdf/protect")
+async def api_protect_pdf(req: ProtectPDFRequest, request: Request, response: Response):
+    return await _run_uploaded_pdf_op(
+        req.file_id, request, response, "_protegido.pdf", req.custom_name,
+        protect_pdf, req.password, req.owner_password,
+        error_detail="No se pudo proteger el PDF con contraseña.",
+    )
+
+
+@app.post("/api/pdf/reorder")
+async def api_reorder_pdf(req: ReorderPDFRequest, request: Request, response: Response):
+    return await _run_uploaded_pdf_op(
+        req.file_id, request, response, "_reordenado.pdf", req.custom_name,
+        reorder_pdf, req.page_order,
+        error_detail="No se pudo reordenar el PDF.",
+    )
+
+
+@app.post("/api/pdf/crop")
+async def api_crop_pdf(req: CropPDFRequest, request: Request, response: Response):
+    return await _run_uploaded_pdf_op(
+        req.file_id, request, response, "_recortado.pdf", req.custom_name,
+        crop_pdf, req.top_pct, req.right_pct, req.bottom_pct, req.left_pct, req.page_range,
+        error_detail="No se pudo recortar el PDF.",
+    )
+
+
+@app.post("/api/pdf/unlock")
+async def api_unlock_pdf(
+    request: Request,
+    response: Response,
+    file: UploadFile = File(...),
+    password: str = Form(""),
+    custom_name: Optional[str] = Form(None),
+):
+    session_id = get_or_create_session(request, response)
+    user_upload, user_converted = get_session_dirs(session_id)
+    temp_path = os.path.join(user_upload, f"{uuid.uuid4().hex}.pdf")
+    try:
+        await save_upload(file, temp_path)
+        stem = os.path.splitext(sanitize_filename(file.filename or "documento.pdf", fallback_ext=".pdf"))[0]
+        filename = sanitize_filename(custom_name or f"{stem}_desbloqueado.pdf", fallback_ext=".pdf")
+        output_path, stats = await run_heavy(unlock_pdf, temp_path, user_converted, password, filename)
+        return pdf_tool_result(output_path, stats)
+    except HTTPException:
+        raise
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail="No se pudo desbloquear el PDF.") from exc
+    finally:
+        if os.path.isfile(temp_path):
+            with suppress(Exception):
+                os.remove(temp_path)
+
+
+@app.post("/api/pdf/repair")
+async def api_repair_pdf(
+    request: Request,
+    response: Response,
+    file: UploadFile = File(...),
+    custom_name: Optional[str] = Form(None),
+):
+    session_id = get_or_create_session(request, response)
+    user_upload, user_converted = get_session_dirs(session_id)
+    temp_path = os.path.join(user_upload, f"{uuid.uuid4().hex}.pdf")
+    try:
+        await save_upload(file, temp_path)
+        stem = os.path.splitext(sanitize_filename(file.filename or "documento.pdf", fallback_ext=".pdf"))[0]
+        filename = sanitize_filename(custom_name or f"{stem}_reparado.pdf", fallback_ext=".pdf")
+        output_path, stats = await run_heavy(repair_pdf, temp_path, user_converted, filename)
+        return pdf_tool_result(output_path, stats)
+    except HTTPException:
+        raise
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail="No se pudo reparar el PDF.") from exc
+    finally:
+        if os.path.isfile(temp_path):
+            with suppress(Exception):
+                os.remove(temp_path)
+
+
+@app.post("/api/pdf/compare")
+async def api_compare_pdf(
+    request: Request,
+    response: Response,
+    file_a: UploadFile = File(...),
+    file_b: UploadFile = File(...),
+    custom_name: Optional[str] = Form(None),
+):
+    session_id = get_or_create_session(request, response)
+    user_upload, user_converted = get_session_dirs(session_id)
+    path_a = os.path.join(user_upload, f"{uuid.uuid4().hex}_a.pdf")
+    path_b = os.path.join(user_upload, f"{uuid.uuid4().hex}_b.pdf")
+    try:
+        await save_upload(file_a, path_a)
+        await save_upload(file_b, path_b)
+        name_a = sanitize_filename(file_a.filename or "documento_A.pdf", fallback_ext=".pdf")
+        name_b = sanitize_filename(file_b.filename or "documento_B.pdf", fallback_ext=".pdf")
+        filename = sanitize_filename(custom_name or "comparacion_pdf.txt", fallback_ext=".txt")
+        output_path, stats = await run_heavy(compare_pdf, path_a, path_b, user_converted, name_a, name_b, filename)
+        return pdf_tool_result(output_path, stats)
+    except HTTPException:
+        raise
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail="No se pudieron comparar los archivos PDF.") from exc
+    finally:
+        for p in (path_a, path_b):
+            if os.path.isfile(p):
+                with suppress(Exception):
+                    os.remove(p)
+
+
 def validate_image(path: str):
     try:
         with Image.open(path) as image:
@@ -1007,6 +1233,8 @@ async def download_file(
         media_type = "audio/mpeg"
     elif ext == ".bmp":
         media_type = "image/bmp"
+    elif ext == ".txt":
+        media_type = "text/plain; charset=utf-8"
 
     download = FileResponse(
         path=file_path,
@@ -1031,7 +1259,7 @@ async def get_history(
     session_id = get_or_create_session(request, response)
     _, user_converted = get_session_dirs(session_id)
 
-    allowed_exts = (".docx", ".pdf", ".zip", ".ico", ".png", ".jpg", ".jpeg", ".webp", ".bmp", ".mp4", ".mp3")
+    allowed_exts = (".docx", ".pdf", ".zip", ".ico", ".png", ".jpg", ".jpeg", ".webp", ".bmp", ".mp4", ".mp3", ".txt")
     items = []
     if os.path.exists(user_converted):
         for entry in os.scandir(user_converted):

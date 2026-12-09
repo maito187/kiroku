@@ -1,8 +1,8 @@
-# Android autónomo · Kiroku v2.2.4 (`versionCode 224`)
+# Android autónomo · Kiroku v2.2.5 (`versionCode 225`)
 
 El APK procesa documentos, OCR e imágenes localmente en el teléfono, sin conectarse a ningún servidor de PC ni servicio externo.
 
-- **Sin conexión desde el primer uso:** PDF (unir, dividir, editar, comprimir, convertir), Word (`.docx`), **OCR local (`Tesseract4Android 4.7.0` + `spa.traineddata` / `eng.traineddata` incluidos)** e imágenes funcionan sin Internet desde la apertura inicial.
+- **Sin conexión desde el primer uso:** PDF (unir, dividir, **rotar y ordenar**, **marca de agua y numeración**, **recortar márgenes**, editar, comprimir, convertir), Word (`.docx`), **OCR local (`Tesseract4Android 4.7.0` + `spa.traineddata` / `eng.traineddata` incluidos)** e imágenes funcionan sin Internet desde la apertura inicial.
 - **Multimedia con Internet en el teléfono:** Videos y MP3 (YouTube, TikTok, Instagram, Facebook públicos) se descargan mediante un `ForegroundService` nativo (`MediaDownloadService`, tipo `dataSync`) con notificación de progreso, botón cancelar, comprobación de red y espacio libre (`>= 150 MB`). Solo admite contenido público HTTPS; no soporta contenido privado/DRM ni garantiza eliminar marcas de agua en todos los casos.
 - **Almacenamiento e historial:** Android 10+ guarda mediante `MediaStore` en `Descargas/Kiroku` (compatibilidad retroactiva con archivos previos en `Descargas/DocuMorphPro`). Android 7–9 guarda en almacenamiento privado de la app expuesto por `FileProvider` sin requerir acceso general al almacenamiento. Los archivos mayores a 1.5 MB utilizan escritura por fragmentos (`beginChunkedSave`/`appendSaveChunk`/`commitChunkedSave`). El historial registra nombre, tamaño, fecha, tipo y detecta si un archivo fue movido o eliminado.
 - **Actualizaciones:** Se consultan únicamente al pulsar el botón de actualización o desde Ajustes, sobre `https://api.github.com/repos/maito187/kiroku/releases/latest` con verificación SHA-256 opcional.
@@ -16,14 +16,14 @@ El APK procesa documentos, OCR e imágenes localmente en el teléfono, sin conec
 
 ## Instalación del APK firmado
 
-1. Copia `artifacts/Kiroku-Android-v2.2.4.apk` (o `Kiroku-Android.apk` en Releases) al teléfono Android (`minSdk 24` / Android 7.0 o superior).
-2. Verifica opcionalmente su integridad contra `artifacts/SHA256SUMS.txt` (`039cf87644447302c16c9aa8f45df376e0f30dd7535462e7b983e9a31c2ef633`).
+1. Copia `artifacts/Kiroku-Android-v2.2.5.apk` (o `Kiroku-Android.apk` en Releases) al teléfono Android (`minSdk 24` / Android 7.0 o superior).
+2. Verifica opcionalmente su integridad contra `artifacts/SHA256SUMS.txt` (`6d178dcadbdec0e450fcb3b462a7947410876369004100929cff1df1d8031096`).
 3. Abre el APK en el dispositivo y permite la instalación desde el origen elegido (Android solicitará permiso de notificaciones en Android 13+ para mostrar progreso en descargas de video en segundo plano).
 
 ## Validación y compilación
 
-- **Pruebas JavaScript offline:** `.\tools\node.exe tests\android_offline.test.cjs` — **18 comprobaciones aprobadas**, `0` conexiones de red en arranque y herramientas de documentos.
-- **Pruebas Python de núcleo y API:** `python -m unittest discover -s tests -v` (**144 tests OK**) y `python -m tests.check_pdf` (**21/21 checks passed**).
+- **Pruebas JavaScript offline:** `.\tools\node.exe tests\android_offline.test.cjs` — **21 comprobaciones aprobadas**, `0` conexiones de red en arranque y herramientas de documentos (incluyendo `pdf-rotate-order`, `pdf-watermark` y `pdf-crop`).
+- **Pruebas Python de núcleo y API:** `python -m unittest discover -s tests -v` (**141 tests OK**) y `python -m tests.check_pdf` (**21/21 checks passed**).
 - **Compilación y Lint:** `gradle :app:lintRelease :app:assembleRelease --no-daemon` (`compileSdk 34`, `minSdk 24`) — exitoso; **Lint: 0 errores, 8 advertencias**.
 - **Firma:** Verificado con `apksigner verify --verbose` (`APK Signature Scheme v2: true`, 1 firmante, usando el keystore local existente sin modificar `applicationId`).
 - **Pendiente en dispositivo real:** No había teléfono ni emulador conectado por ADB en esta máquina (`adb devices` vacío); queda pendiente probar en un teléfono físico la instalación/actualización in-situ, interacción táctil del WebView, OCR real sobre páginas escaneadas con `Tesseract4Android`, apertura/compartición con otras apps y descargas multimedia en segundo plano.

@@ -5,15 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kiroku | Unir y editar PDF, Word e imágenes</title>
     <meta name="description" content="Une y edita PDF, convierte PDF a Word, crea iconos ICO, cambia formatos de imagen y elimina fondos. Archivos temporales separados por sesión.">
-    <link rel="icon" type="image/png" href="/assets/logo.png">
+    <link rel="icon" type="image/png" href="/assets/logo.png?v=225">
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/styles.css?v=207">
-    <link rel="stylesheet" href="/pdf-editor.css?v=207">
-    <link rel="stylesheet" href="/media.css?v=207">
-    <link rel="stylesheet" href="/pdf-tools.css?v=207">
+    <link rel="stylesheet" href="/styles.css?v=225">
+    <link rel="stylesheet" href="/pdf-editor.css?v=225">
+    <link rel="stylesheet" href="/media.css?v=225">
+    <link rel="stylesheet" href="/pdf-tools.css?v=225">
 </head>
 <body>
     <div class="ambient-glow glow-1"></div>
@@ -24,7 +24,7 @@
         <div class="header-container">
             <div class="brand" id="brandLogoBtn" role="button" title="Ir al catálogo principal">
                 <div class="logo-wrapper">
-                    <img src="/assets/logo.png" alt="Kiroku Logo" class="brand-logo" id="headerLogo">
+                    <img src="/assets/logo.png?v=225" alt="Kiroku Logo" class="brand-logo" id="headerLogo">
                     <span class="logo-pulse"></span>
                 </div>
                 <div class="brand-text">
@@ -110,15 +110,15 @@
              ============================================================ -->
         <div id="catalogView">
             <section class="catalog-hero">
-                <h1 class="catalog-title">Tus documentos e imágenes, en un solo lugar</h1>
+                <h1 class="catalog-title">Tus documentos, seguridad, imágenes y videos en un solo lugar</h1>
                 <p class="catalog-subtitle">
-                    Une y edita PDF, convierte PDF a Word, crea iconos, cambia formatos de imagen y elimina fondos. Empieza con las herramientas disponibles; las funciones futuras están marcadas como Próximamente.
+                    25 herramientas locales desbloqueadas: une, divide, rota, protege, desbloquea, numera, firma, censura y edita PDF, convierte a Word, optimiza imágenes y descarga video o MP3.
                 </p>
 
                 <!-- Category Filters Bar -->
                 <div class="category-filters-container">
                     <div class="category-filters" id="categoryFilters">
-                        <button class="filter-pill active" data-filter="available">Disponibles</button>
+                        <button class="filter-pill active" data-filter="available">Disponibles (25)</button>
                         <button class="filter-pill" data-filter="all">Todos</button>
                         <button class="filter-pill" data-filter="media">Video y música</button>
                         <button class="filter-pill" data-filter="imagenes">Imágenes</button>
@@ -128,7 +128,6 @@
                         <button class="filter-pill" data-filter="convertir">Convertir PDF</button>
                         <button class="filter-pill" data-filter="editar">Editar PDF</button>
                         <button class="filter-pill" data-filter="seguridad">Seguridad PDF</button>
-                        <button class="filter-pill" data-filter="ia">PDF Intelligence</button>
                     </div>
                 </div>
             </section>
@@ -252,73 +251,10 @@
                         <p class="tool-desc">Une múltiples archivos PDF y ordénalos como prefieras con previsualización rápida.</p>
                     </div>
 
-                    <!-- CARD 5: PDF a PowerPoint (Bloqueado) -->
-                    <div class="tool-card locked-tool" data-category="convertir" data-tool="PDF a PowerPoint">
-                        <div class="card-top-indicator">
-                            <span class="lock-pill"><svg class="lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> Próximamente</span>
-                        </div>
-                        <div class="tool-icon-box icon-red-orange">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
-                        </div>
-                        <h3 class="tool-title">PDF a PowerPoint</h3>
-                        <p class="tool-desc">Convierte tus archivos PDF a presentaciones PPTX de POWERPOINT.</p>
-                    </div>
-
-                    <!-- CARD 6: PDF a Excel (Bloqueado) -->
-                    <div class="tool-card locked-tool" data-category="convertir" data-tool="PDF a Excel">
-                        <div class="card-top-indicator">
-                            <span class="lock-pill"><svg class="lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> Próximamente</span>
-                        </div>
-                        <div class="tool-icon-box icon-emerald">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><path d="M8 13h8M8 17h8M12 9v8"></path></svg>
-                        </div>
-                        <h3 class="tool-title">PDF a Excel</h3>
-                        <p class="tool-desc">Extrae directamente datos de PDF a hojas de cálculo Excel en pocos segundos.</p>
-                    </div>
-
-                    <!-- CARD 7: Word a PDF (Bloqueado) -->
-                    <div class="tool-card locked-tool" data-category="convertir" data-tool="Word a PDF">
-                        <div class="card-top-indicator">
-                            <span class="lock-pill"><svg class="lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> Próximamente</span>
-                        </div>
-                        <div class="tool-icon-box icon-royal-blue">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><path d="M9 11l1.5 6 1.5-6 1.5 6 1.5-6"></path></svg>
-                        </div>
-                        <h3 class="tool-title">Word a PDF</h3>
-                        <p class="tool-desc">Convierte tus documentos WORD a PDF con la máxima calidad y exactamente igual que el DOCX.</p>
-                    </div>
-
-                    <!-- CARD 8: PowerPoint a PDF (Bloqueado) -->
-                    <div class="tool-card locked-tool" data-category="convertir" data-tool="PowerPoint a PDF">
-                        <div class="card-top-indicator">
-                            <span class="lock-pill"><svg class="lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> Próximamente</span>
-                        </div>
-                        <div class="tool-icon-box icon-coral">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
-                        </div>
-                        <h3 class="tool-title">PowerPoint a PDF</h3>
-                        <p class="tool-desc">Convierte tus presentaciones POWERPOINT a PDF con las diapositivas intactas.</p>
-                    </div>
-
-                    <!-- CARD 9: Excel a PDF (Bloqueado) -->
-                    <div class="tool-card locked-tool" data-category="convertir" data-tool="Excel a PDF">
-                        <div class="card-top-indicator">
-                            <span class="lock-pill"><svg class="lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> Próximamente</span>
-                        </div>
-                        <div class="tool-icon-box icon-teal">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><path d="M8 13h8M8 17h8"></path></svg>
-                        </div>
-                        <h3 class="tool-title">Excel a PDF</h3>
-                        <p class="tool-desc">Convierte tus tablas EXCEL a PDF con las columnas ajustadas al ancho de la página.</p>
-                    </div>
-
-                    <!-- CARD 10: Editar PDF (¡HABILITADO / ACTIVO!) -->
+                    <!-- CARD 10: Editar PDF -->
                     <div class="tool-card active-tool" id="cardEditPdf" data-category="editar" data-tool="Editar PDF">
                         <div class="card-top-indicator">
-                            <span class="active-badge-pill">
-                                <span class="badge-sparkle">⚡</span>
-                                Disponible
-                            </span>
+                            <span class="active-badge-pill"><span class="badge-sparkle">⚡</span> Disponible</span>
                         </div>
                         <div class="tool-icon-box icon-purple">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
@@ -327,13 +263,10 @@
                         <p class="tool-desc">Añade o cambia texto, dibuja, resalta, coloca imágenes y borra contenido del PDF.</p>
                     </div>
 
-                    <!-- CARD 11: PDF a JPG / PNG (¡HABILITADO / ACTIVO!) -->
+                    <!-- CARD 11: PDF a JPG / PNG -->
                     <div class="tool-card active-tool" id="cardPdfToImages" data-category="convertir imagenes" data-tool="PDF a JPG / PNG">
                         <div class="card-top-indicator">
-                            <span class="active-badge-pill">
-                                <span class="badge-sparkle">⚡</span>
-                                Disponible
-                            </span>
+                            <span class="active-badge-pill"><span class="badge-sparkle">⚡</span> Disponible</span>
                         </div>
                         <div class="tool-icon-box icon-amber">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
@@ -342,13 +275,10 @@
                         <p class="tool-desc">Convierte cada página de tu PDF en imágenes JPG o PNG de alta nitidez (hasta 300 DPI).</p>
                     </div>
 
-                    <!-- CARD 12: JPG / PNG a PDF (¡HABILITADO / ACTIVO!) -->
+                    <!-- CARD 12: JPG / PNG a PDF -->
                     <div class="tool-card active-tool" id="cardImagesToPdf" data-category="convertir imagenes flujo" data-tool="Imágenes a PDF">
                         <div class="card-top-indicator">
-                            <span class="active-badge-pill">
-                                <span class="badge-sparkle">⚡</span>
-                                Disponible
-                            </span>
+                            <span class="active-badge-pill"><span class="badge-sparkle">⚡</span> Disponible</span>
                         </div>
                         <div class="tool-icon-box icon-yellow">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><circle cx="10" cy="12" r="2"></circle><path d="M14 16l-3-3-3 3"></path></svg>
@@ -357,210 +287,136 @@
                         <p class="tool-desc">Combina hasta 30 imágenes JPG, PNG, WebP o BMP en un PDF ordenado con tamaño y márgenes.</p>
                     </div>
 
-                    <!-- CARD 13: Firmar PDF (Bloqueado) -->
-                    <div class="tool-card locked-tool" data-category="editar seguridad" data-tool="Firmar PDF">
+                    <!-- NUEVA FUNCIÓN DESBLOQUEADA: Rotar PDF -->
+                    <div class="tool-card active-tool" id="cardRotatePdf" data-category="organizar editar" data-tool="Rotar PDF">
                         <div class="card-top-indicator">
-                            <span class="lock-pill"><svg class="lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> Próximamente</span>
-                        </div>
-                        <div class="tool-icon-box icon-indigo">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 19.5c0 .83-.67 1.5-1.5 1.5h-13A1.5 1.5 0 0 1 4 19.5v-15A1.5 1.5 0 0 1 5.5 3H12l7 7v9.5z"></path><path d="M12 3v7h7"></path><path d="M8 16c1.5-2 3.5-2 5 0"></path></svg>
-                        </div>
-                        <h3 class="tool-title">Firmar PDF</h3>
-                        <p class="tool-desc">Firma tú mismo o solicita firmas electrónicas legalmente válidas a otras personas.</p>
-                    </div>
-
-                    <!-- CARD 14: Marca de agua (Bloqueado) -->
-                    <div class="tool-card locked-tool" data-category="editar" data-tool="Marca de agua">
-                        <div class="card-top-indicator">
-                            <span class="lock-pill"><svg class="lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> Próximamente</span>
-                        </div>
-                        <div class="tool-icon-box icon-magenta">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M14.31 8l5.74 9.94M9.69 8h11.48M7.38 12l5.74-9.94M9.69 16L3.95 6.06M14.31 16H2.83M16.62 12l-5.74 9.94"></path></svg>
-                        </div>
-                        <h3 class="tool-title">Marca de agua</h3>
-                        <p class="tool-desc">Elige una imagen o texto para insertarlo encima de un PDF. Elige posición, transparencia y tipografía.</p>
-                    </div>
-
-                    <!-- CARD 15: Rotar PDF (Bloqueado) -->
-                    <div class="tool-card locked-tool" data-category="organizar" data-tool="Rotar PDF">
-                        <div class="card-top-indicator">
-                            <span class="lock-pill"><svg class="lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> Próximamente</span>
+                            <span class="active-badge-pill"><span class="badge-sparkle">⚡</span> Disponible</span>
                         </div>
                         <div class="tool-icon-box icon-rose">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
                         </div>
                         <h3 class="tool-title">Rotar PDF</h3>
-                        <p class="tool-desc">Rota tus PDF como quieras. Rota muchas páginas o documentos completos a la vez.</p>
+                        <p class="tool-desc">Gira páginas específicas o todo el documento en 90°, 180° o 270° sin perder calidad.</p>
                     </div>
 
-                    <!-- CARD 16: HTML a PDF (Bloqueado) -->
-                    <div class="tool-card locked-tool" data-category="convertir" data-tool="HTML a PDF">
+                    <!-- NUEVA FUNCIÓN DESBLOQUEADA: Ordenar PDF -->
+                    <div class="tool-card active-tool" id="cardReorderPdf" data-category="organizar flujo" data-tool="Ordenar PDF">
                         <div class="card-top-indicator">
-                            <span class="lock-pill"><svg class="lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> Próximamente</span>
-                        </div>
-                        <div class="tool-icon-box icon-lime">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-                        </div>
-                        <h3 class="tool-title">HTML a PDF</h3>
-                        <p class="tool-desc">Convierte páginas web en PDF. Copia y pega la dirección de la página que quieres convertir.</p>
-                    </div>
-
-                    <!-- CARD 17: Desbloquear PDF (Bloqueado) -->
-                    <div class="tool-card locked-tool" data-category="seguridad" data-tool="Desbloquear PDF">
-                        <div class="card-top-indicator">
-                            <span class="lock-pill"><svg class="lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> Próximamente</span>
-                        </div>
-                        <div class="tool-icon-box icon-cyan">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 9.9-1"></path></svg>
-                        </div>
-                        <h3 class="tool-title">Desbloquear PDF</h3>
-                        <p class="tool-desc">Quita la contraseña de los PDF y los desbloquea, así podrás usarlos para lo que quieras.</p>
-                    </div>
-
-                    <!-- CARD 18: Proteger PDF (Bloqueado) -->
-                    <div class="tool-card locked-tool" data-category="seguridad" data-tool="Proteger PDF">
-                        <div class="card-top-indicator">
-                            <span class="lock-pill"><svg class="lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> Próximamente</span>
-                        </div>
-                        <div class="tool-icon-box icon-sky">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-                        </div>
-                        <h3 class="tool-title">Proteger PDF</h3>
-                        <p class="tool-desc">Protege PDF con contraseña. Encripta archivos PDF para evitar accesos no autorizados.</p>
-                    </div>
-
-                    <!-- CARD 19: Ordenar PDF (Bloqueado) -->
-                    <div class="tool-card locked-tool" data-category="organizar" data-tool="Ordenar PDF">
-                        <div class="card-top-indicator">
-                            <span class="lock-pill"><svg class="lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> Próximamente</span>
+                            <span class="active-badge-pill"><span class="badge-sparkle">⚡</span> Disponible</span>
                         </div>
                         <div class="tool-icon-box icon-red">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
                         </div>
                         <h3 class="tool-title">Ordenar PDF</h3>
-                        <p class="tool-desc">Ordena las páginas de tu PDF como quieras. Elimina o añade páginas a tu documento según necesites.</p>
+                        <p class="tool-desc">Cambia la secuencia de páginas, invierte el documento completo o filtra las páginas que necesites.</p>
                     </div>
 
-                    <!-- CARD 20: PDF a PDF/A (Bloqueado) -->
-                    <div class="tool-card locked-tool" data-category="convertir" data-tool="PDF a PDF/A">
+                    <!-- NUEVA FUNCIÓN DESBLOQUEADA: Marca de agua -->
+                    <div class="tool-card active-tool" id="cardWatermarkPdf" data-category="editar seguridad" data-tool="Marca de agua">
                         <div class="card-top-indicator">
-                            <span class="lock-pill"><svg class="lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> Próximamente</span>
+                            <span class="active-badge-pill"><span class="badge-sparkle">⚡</span> Disponible</span>
                         </div>
-                        <div class="tool-icon-box icon-slate">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><text x="8" y="16" font-size="6" font-family="sans-serif" font-weight="bold" fill="currentColor">/A</text></svg>
+                        <div class="tool-icon-box icon-magenta">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M14.31 8l5.74 9.94M9.69 8h11.48M7.38 12l5.74-9.94M9.69 16L3.95 6.06M14.31 16H2.83M16.62 12l-5.74 9.94"></path></svg>
                         </div>
-                        <h3 class="tool-title">PDF a PDF/A</h3>
-                        <p class="tool-desc">Transforma tu PDF a PDF/A, la versión ISO estandarizada de PDF para archivar a largo plazo.</p>
+                        <h3 class="tool-title">Marca de agua</h3>
+                        <p class="tool-desc">Estampa un texto diagonal, centrado o en encabezado/pie con transparencia, color y tamaño a medida.</p>
                     </div>
 
-                    <!-- CARD 21: Reparar PDF (Bloqueado) -->
-                    <div class="tool-card locked-tool" data-category="optimizar" data-tool="Reparar PDF">
+                    <!-- NUEVA FUNCIÓN DESBLOQUEADA: Números de página -->
+                    <div class="tool-card active-tool" id="cardPageNumbersPdf" data-category="editar organizar" data-tool="Números de página">
                         <div class="card-top-indicator">
-                            <span class="lock-pill"><svg class="lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> Próximamente</span>
-                        </div>
-                        <div class="tool-icon-box icon-green">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
-                        </div>
-                        <h3 class="tool-title">Reparar PDF</h3>
-                        <p class="tool-desc">Repara PDF dañados y recupera datos de PDF corruptos. Arregla PDFs con nuestra herramienta.</p>
-                    </div>
-
-                    <!-- CARD 22: Números de página (Bloqueado) -->
-                    <div class="tool-card locked-tool" data-category="editar" data-tool="Números de página">
-                        <div class="card-top-indicator">
-                            <span class="lock-pill"><svg class="lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> Próximamente</span>
+                            <span class="active-badge-pill"><span class="badge-sparkle">⚡</span> Disponible</span>
                         </div>
                         <div class="tool-icon-box icon-violet">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="6" height="6"></rect><rect x="14" y="4" width="6" height="6"></rect><rect x="4" y="14" width="6" height="6"></rect><rect x="14" y="14" width="6" height="6"></rect></svg>
                         </div>
                         <h3 class="tool-title">Números de página</h3>
-                        <p class="tool-desc">Añade números de página a un PDF. Escoge posición, dimensiones, formato y tipografía.</p>
+                        <p class="tool-desc">Añade numeración automática en esquinas o centro con número inicial y formato personalizable.</p>
                     </div>
 
-                    <!-- CARD 23: Escanear a PDF (Bloqueado) -->
-                    <div class="tool-card locked-tool" data-category="convertir" data-tool="Escanear a PDF">
+                    <!-- NUEVA FUNCIÓN DESBLOQUEADA: Proteger PDF -->
+                    <div class="tool-card active-tool" id="cardProtectPdf" data-category="seguridad" data-tool="Proteger PDF">
                         <div class="card-top-indicator">
-                            <span class="lock-pill"><svg class="lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> Próximamente</span>
+                            <span class="active-badge-pill"><span class="badge-sparkle">⚡</span> Disponible</span>
                         </div>
-                        <div class="tool-icon-box icon-orange">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5v-4m0 4h-4m4 0l-5-5"></path></svg>
+                        <div class="tool-icon-box icon-sky">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
                         </div>
-                        <h3 class="tool-title">Escanear a PDF</h3>
-                        <p class="tool-desc">Captura escaneos de documentos desde tu dispositivo móvil y envíalos instantáneamente al navegador.</p>
+                        <h3 class="tool-title">Proteger PDF</h3>
+                        <p class="tool-desc">Cifra tus documentos PDF con contraseña fuerte AES-256 directamente en tu equipo.</p>
                     </div>
 
-                    <!-- CARD 24: OCR PDF (Bloqueado) -->
-                    <div class="tool-card locked-tool" data-category="optimizar convertir" data-tool="OCR PDF">
+                    <!-- NUEVA FUNCIÓN DESBLOQUEADA: Desbloquear PDF -->
+                    <div class="tool-card active-tool" id="cardUnlockPdf" data-category="seguridad" data-tool="Desbloquear PDF">
                         <div class="card-top-indicator">
-                            <span class="lock-pill"><svg class="lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> Próximamente</span>
+                            <span class="active-badge-pill"><span class="badge-sparkle">⚡</span> Disponible</span>
                         </div>
-                        <div class="tool-icon-box icon-emerald">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h20M7 7h10M9 17h6"></path><rect x="3" y="3" width="18" height="18" rx="2"></rect></svg>
+                        <div class="tool-icon-box icon-cyan">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 9.9-1"></path></svg>
                         </div>
-                        <h3 class="tool-title">OCR PDF</h3>
-                        <p class="tool-desc">Convierte fácilmente PDF escaneados en documentos PDF con texto seleccionable y editable.</p>
+                        <h3 class="tool-title">Desbloquear PDF</h3>
+                        <p class="tool-desc">Elimina la contraseña de tus PDF protegidos ingresando tu clave para editarlos libremente.</p>
                     </div>
 
-                    <!-- CARD 25: Comparar PDF (Bloqueado) -->
-                    <div class="tool-card locked-tool" data-category="editar" data-tool="Comparar PDF">
+                    <!-- NUEVA FUNCIÓN DESBLOQUEADA: Firmar PDF -->
+                    <div class="tool-card active-tool" id="cardSignPdf" data-category="editar seguridad" data-tool="Firmar PDF">
                         <div class="card-top-indicator">
-                            <span class="lock-pill"><svg class="lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> Próximamente</span>
+                            <span class="active-badge-pill"><span class="badge-sparkle">⚡</span> Disponible</span>
                         </div>
-                        <div class="tool-icon-box icon-slate">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="9" height="18" rx="1"></rect><rect x="13" y="3" width="9" height="18" rx="1"></rect></svg>
+                        <div class="tool-icon-box icon-indigo">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 19.5c0 .83-.67 1.5-1.5 1.5h-13A1.5 1.5 0 0 1 4 19.5v-15A1.5 1.5 0 0 1 5.5 3H12l7 7v9.5z"></path><path d="M12 3v7h7"></path><path d="M8 16c1.5-2 3.5-2 5 0"></path></svg>
                         </div>
-                        <h3 class="tool-title">Comparar PDF</h3>
-                        <p class="tool-desc">Muestra dos documentos PDF uno al lado del otro y resalta todas las diferencias de texto.</p>
+                        <h3 class="tool-title">Firmar PDF</h3>
+                        <p class="tool-desc">Dibuja tu firma manuscrita o inserta tu sello/firma en imagen PNG transparente en cualquier página.</p>
                     </div>
 
-                    <!-- CARD 26: Censurar PDF (Bloqueado) -->
-                    <div class="tool-card locked-tool" data-category="seguridad" data-tool="Censurar PDF">
+                    <!-- NUEVA FUNCIÓN DESBLOQUEADA: Censurar PDF -->
+                    <div class="tool-card active-tool" id="cardRedactPdf" data-category="seguridad editar" data-tool="Censurar PDF">
                         <div class="card-top-indicator">
-                            <span class="lock-pill"><svg class="lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> Próximamente</span>
+                            <span class="active-badge-pill"><span class="badge-sparkle">⚡</span> Disponible</span>
                         </div>
                         <div class="tool-icon-box icon-navy">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle><line x1="2" y1="2" x2="22" y2="22"></line></svg>
                         </div>
                         <h3 class="tool-title">Censurar PDF</h3>
-                        <p class="tool-desc">Oculta permanentemente partes sensibles de un documento PDF para proteger datos personales.</p>
+                        <p class="tool-desc">Borra y destruye permanentemente texto e imágenes sensibles del flujo interno del PDF.</p>
                     </div>
 
-                    <!-- CARD 27: Recortar PDF (Bloqueado) -->
-                    <div class="tool-card locked-tool" data-category="editar" data-tool="Recortar PDF">
+                    <!-- NUEVA FUNCIÓN DESBLOQUEADA: Recortar PDF -->
+                    <div class="tool-card active-tool" id="cardCropPdf" data-category="editar optimizar" data-tool="Recortar PDF">
                         <div class="card-top-indicator">
-                            <span class="lock-pill"><svg class="lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> Próximamente</span>
+                            <span class="active-badge-pill"><span class="badge-sparkle">⚡</span> Disponible</span>
                         </div>
                         <div class="tool-icon-box icon-pink">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2v14a2 2 0 0 0 2 2h14"></path><path d="M18 22V8a2 2 0 0 0-2-2H2"></path></svg>
                         </div>
                         <h3 class="tool-title">Recortar PDF</h3>
-                        <p class="tool-desc">Recorta los márgenes de página de tu documento para ajustar el encuadre y quitar bordes vacíos.</p>
+                        <p class="tool-desc">Recorta márgenes superiores, inferiores y laterales en porcentaje conservando el texto vectorial.</p>
                     </div>
 
-                    <!-- CARD 28: Resumir con IA (Bloqueado) -->
-                    <div class="tool-card locked-tool" data-category="ia" data-tool="Resumir con IA">
+                    <!-- NUEVA FUNCIÓN DESBLOQUEADA: Reparar PDF -->
+                    <div class="tool-card active-tool" id="cardRepairPdf" data-category="optimizar" data-tool="Reparar PDF">
                         <div class="card-top-indicator">
-                            <span class="new-tag">¡Nuevo!</span>
-                            <span class="lock-pill"><svg class="lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> Próximamente</span>
+                            <span class="active-badge-pill"><span class="badge-sparkle">⚡</span> Disponible</span>
                         </div>
-                        <div class="tool-icon-box icon-ai">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+                        <div class="tool-icon-box icon-green">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
                         </div>
-                        <h3 class="tool-title">Resumir con IA</h3>
-                        <p class="tool-desc">Genera resúmenes ejecutivos, cuestionarios y análisis clave con Inteligencia Artificial.</p>
+                        <h3 class="tool-title">Reparar PDF</h3>
+                        <p class="tool-desc">Reconstruye tablas de referencias (XRef) y flujos dañados cuando el documento aún sea recuperable.</p>
                     </div>
 
-                    <!-- CARD 29: Traducir PDF (Bloqueado) -->
-                    <div class="tool-card locked-tool" data-category="ia" data-tool="Traducir PDF">
+                    <!-- NUEVA FUNCIÓN DESBLOQUEADA: Comparar PDF -->
+                    <div class="tool-card active-tool" id="cardComparePdf" data-category="editar flujo" data-tool="Comparar PDF">
                         <div class="card-top-indicator">
-                            <span class="new-tag">¡Nuevo!</span>
-                            <span class="lock-pill"><svg class="lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> Próximamente</span>
+                            <span class="active-badge-pill"><span class="badge-sparkle">⚡</span> Disponible</span>
                         </div>
-                        <div class="tool-icon-box icon-purple">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8l6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"></path></svg>
+                        <div class="tool-icon-box icon-slate">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="9" height="18" rx="1"></rect><rect x="13" y="3" width="9" height="18" rx="1"></rect></svg>
                         </div>
-                        <h3 class="tool-title">Traducir PDF</h3>
-                        <p class="tool-desc">Traduce documentos PDF completos a más de 50 idiomas manteniendo el diseño original.</p>
+                        <h3 class="tool-title">Comparar PDF</h3>
+                        <p class="tool-desc">Compara el texto página por página entre dos PDFs y descarga un informe detallado de diferencias.</p>
                     </div>
 
                 </div>
@@ -1061,7 +917,7 @@
                     <div class="sidebar-top">
                         <div class="sidebar-brand-pill">
                             <span class="brand-pill-dot"></span>
-                            <span id="imgSidebarPillTitle">DOCUMORPH ICON & IMAGE STUDIO</span>
+                            <span id="imgSidebarPillTitle">KIROKU · ESTUDIO DE IMAGEN</span>
                         </div>
                         <h2 class="sidebar-title" id="imgSidebarTitle">Opciones de Icono (.ICO)</h2>
                         <p class="sidebar-subtitle" id="imgSidebarSubtitle">Personaliza las resoluciones y características de tu archivo</p>
@@ -1406,7 +1262,7 @@
                     <div class="sidebar-top">
                         <div class="sidebar-brand-pill">
                             <span class="brand-pill-dot"></span>
-                            <span>DOCUMORPH PDF MERGER</span>
+                            <span>KIROKU · UNIR PDF</span>
                         </div>
                         <h2 class="sidebar-title">Opciones de Unión</h2>
                         <p class="sidebar-subtitle">Personaliza el orden y nombre del archivo final</p>
@@ -1606,7 +1462,7 @@
                     <div class="sidebar-top">
                         <div class="sidebar-brand-pill">
                             <span class="brand-pill-dot"></span>
-                            <span>DOCUMORPH PDF EDITOR</span>
+                            <span>KIROKU · EDITOR PDF</span>
                         </div>
                         <h2 class="sidebar-title">Herramientas de Edición</h2>
                         <p class="sidebar-subtitle">Selecciona una herramienta para interactuar en la página</p>
@@ -1833,9 +1689,9 @@
     <!-- Toast Notification container -->
     <div class="toast-container" id="toastContainer" role="status" aria-live="polite" aria-atomic="false"></div>
 
-    <script src="/app.js?v=207"></script>
-    <script src="/pdf-editor.js?v=207"></script>
-    <script src="/media.js?v=207"></script>
-    <script src="/pdf-tools.js?v=207"></script>
+    <script src="/app.js?v=225"></script>
+    <script src="/pdf-editor.js?v=225"></script>
+    <script src="/media.js?v=225"></script>
+    <script src="/pdf-tools.js?v=225"></script>
 </body>
 </html>

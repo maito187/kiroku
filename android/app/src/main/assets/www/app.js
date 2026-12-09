@@ -4,7 +4,7 @@
 (() => {
     const H = window.KirokuHelpers || {};
     const REPO = 'maito187/kiroku';
-    const APP_VERSION = (window.AndroidBridge && window.AndroidBridge.getAppVersion?.()) || '2.2.4';
+    const APP_VERSION = (window.AndroidBridge && window.AndroidBridge.getAppVersion?.()) || '2.2.5';
     const CHUNK_THRESHOLD = 1.5 * 1024 * 1024;
     const CHUNK_SLICE_BYTES = 524286; // múltiplo de 3 para chunks Base64 limpios
 
@@ -981,6 +981,9 @@
         if (tool === 'split') return renderSplit(header);
         if (tool === 'edit-pdf') return renderEditPdf(header);
         if (tool === 'compress') return renderCompress(header);
+        if (tool === 'pdf-rotate-order') return renderPdfRotateOrder(header);
+        if (tool === 'pdf-watermark') return renderPdfWatermark(header);
+        if (tool === 'pdf-crop') return renderPdfCrop(header);
         if (tool === 'images-to-pdf') return renderImagesToPdf(header);
         if (tool === 'pdf-to-images') return renderPdfToImages(header);
         if (tool === 'pdf-to-word') return renderPdfToWord(header);
@@ -994,6 +997,224 @@
 
     function bindBack() {
         document.getElementById('mBackBtn')?.addEventListener('click', goHome);
+    }
+
+    function renderPdfRotateOrder(header) {
+        let pdfFile = null;
+        workspaceEl.innerHTML = `${header}
+            <div class="m-panel">
+                <h2>Rotar y Ordenar PDF</h2>
+                <p class="m-panel-desc">Rota páginas o reorganiza la secuencia de tu PDF localmente sin conexión.</p>
+                ${helpBannerHtml('En "Nuevo orden" puedes escribir ej. "3, 1-2" o "reverse" para invertir el documento, o dejarlo vacío si solo quieres rotar.')}
+                <input type="file" id="mFileIn" accept=".pdf,application/pdf" hidden>
+                <button type="button" class="m-pick-btn" id="mPickBtn">+ Seleccionar PDF</button>
+                <div id="mPickedName" class="m-panel-desc"></div>
+                <div class="m-field">
+                    <label for="mRotAngle">Rotación</label>
+                    <select id="mRotAngle">
+                        <option value="0">Sin rotar (solo reordenar)</option>
+                        <option value="90" selected>90° derecha (horario)</option>
+                        <option value="180">180° (invertir)</option>
+                        <option value="270">90° izquierda (270°)</option>
+                    </select>
+                </div>
+                <div class="m-field">
+                    <label for="mOrderSeq">Nuevo orden de páginas (opcional, ej. 3, 1-2 o "reverse")</label>
+                    <input id="mOrderSeq" placeholder="Mantener orden actual">
+                </div>
+                <button type="button" class="m-primary-btn" id="mRunBtn">Aplicar cambios al PDF</button>
+                <div id="mErr" class="m-error-box" style="display:none;"></div>
+                <div id="mRes"></div>
+            </div>`;
+        bindBack();
+        bindSinglePdfPicker((f) => { pdfFile = f; });
+        document.getElementById('mRunBtn').onclick = async () => {
+            if (!pdfFile) return showToolError('Selecciona un PDF válido primero.');
+            const btn = document.getElementById('mRunBtn');
+            btn.disabled = true; btn.textContent = 'Procesando PDF...';
+            try {
+                const src = await window.PDFLib.PDFDocument.load(await pdfFile.arrayBuffer());
+                const total = src.getPageCount();
+                const rawOrder = (document.getElementById('mOrderSeq').value || '').trim();
+                let indices = Array.from({ length: total }, (_, i) => i);
+                if (rawOrder.toLowerCase() === 'reverse') {
+                    indices = indices.reverse();
+                } else if (rawOrder) {
+                    indices = [];
+                    for (const tok of rawOrder.split(',')) {
+                        const part = tok.trim();
+                        if (!part) throw new Error('Orden inválido.');
+                        if (part.includes('-')) {
+                            const [aStr, bStr] = part.split('-').map(s => s.trim());
+                            const a = Number(aStr), b = Number(bStr);
+                            if (!Number.isInteger(a) || !Number.isInteger(b) || a < 1 || b < 1 || a > total || b > total) {
+                                throw new Error(`Usa páginas entre 1 y ${total}.`);
+                            }
+                            const step = a <= b ? 1 : -1;
+                            for (let p = a; step > 0 ? p <= b : p >= b; p += step) indices.push(p - 1);
+                        } else {
+                            const p = Number(part);
+                            if (!Number.isInteger(p) || p < 1 || p > total) throw new Error(`Usa páginas entre 1 y ${total}.`);
+                            indices.push(p - 1);
+                        }
+                    }
+                }
+                const angle = Number(document.getElementById('mRotAngle').value || 0);
+                const out = await window.PDFLib.PDFDocument.create();
+                const copied = await out.copyPages(src, indices);
+                copied.forEach(p => {
+                    const page = out.addPage(p);
+                    if (angle) page.setRotation(window.PDFLib.degrees((page.getRotation().angle + angle) % 360));
+                });
+                const bytes = await out.save();
+                const count = await verifyPdfOutput(bytes);
+                const stem = pdfFile.name.replace(/\.pdf$/i, '');
+                lastResult = { filename: `${stem}_organizado.pdf`, mime: 'application/pdf', bytes };
+                renderResultCard('mRes', `${count} páginas listas`);
+                showToast('¡PDF actualizado!');
+            } catch (e) {
+                showToolError(friendlyPdfError(e));
+            } finally {
+                btn.disabled = false; btn.textContent = 'Aplicar cambios al PDF';
+            }
+        };
+    }
+
+    function renderPdfWatermark(header) {
+        let pdfFile = null;
+        workspaceEl.innerHTML = `${header}
+            <div class="m-panel">
+                <h2>Marca de agua y Numerar</h2>
+                <p class="m-panel-desc">Añade sello de texto y/o numeración automática a tu PDF sin conexión.</p>
+                ${helpBannerHtml('Puedes activar marca de agua, numeración de páginas o ambas a la vez. Procesamiento 100% local.')}
+                <input type="file" id="mFileIn" accept=".pdf,application/pdf" hidden>
+                <button type="button" class="m-pick-btn" id="mPickBtn">+ Seleccionar PDF</button>
+                <div id="mPickedName" class="m-panel-desc"></div>
+                <div class="m-field">
+                    <label for="mWmText">Texto de marca de agua (vacío = solo numerar)</label>
+                    <input id="mWmText" maxlength="80" value="CONFIDENCIAL">
+                </div>
+                <div class="m-field">
+                    <label for="mNumMode">Numeración de páginas</label>
+                    <select id="mNumMode">
+                        <option value="xy" selected>Abajo derecha (1 / N)</option>
+                        <option value="center">Abajo centro (Página 1 de N)</option>
+                        <option value="none">No añadir números</option>
+                    </select>
+                </div>
+                <button type="button" class="m-primary-btn" id="mRunBtn">Aplicar al PDF</button>
+                <div id="mErr" class="m-error-box" style="display:none;"></div>
+                <div id="mRes"></div>
+            </div>`;
+        bindBack();
+        bindSinglePdfPicker((f) => { pdfFile = f; });
+        document.getElementById('mRunBtn').onclick = async () => {
+            if (!pdfFile) return showToolError('Selecciona un PDF válido primero.');
+            const wmText = (document.getElementById('mWmText').value || '').trim();
+            const numMode = document.getElementById('mNumMode').value;
+            if (!wmText && numMode === 'none') return showToolError('Escribe una marca de agua o activa la numeración.');
+            const btn = document.getElementById('mRunBtn');
+            btn.disabled = true; btn.textContent = 'Estampando PDF...';
+            try {
+                const doc = await window.PDFLib.PDFDocument.load(await pdfFile.arrayBuffer());
+                const font = await doc.embedFont(window.PDFLib.StandardFonts.HelveticaBold);
+                const pages = doc.getPages();
+                pages.forEach((page, idx) => {
+                    const { width, height } = page.getSize();
+                    if (wmText) {
+                        const sz = Math.max(20, Math.min(54, Math.round(Math.min(width, height) * 0.08)));
+                        const tw = font.widthOfTextAtSize(wmText, sz);
+                        page.drawText(wmText, {
+                            x: Math.max(24, (width - tw * 0.8) / 2),
+                            y: height * 0.46,
+                            size: sz,
+                            font,
+                            color: window.PDFLib.rgb(0.4, 0.45, 0.55),
+                            opacity: 0.24,
+                            rotate: window.PDFLib.degrees(32),
+                        });
+                    }
+                    if (numMode !== 'none') {
+                        const label = numMode === 'center' ? `Pagina ${idx + 1} de ${pages.length}` : `${idx + 1} / ${pages.length}`;
+                        const lw = font.widthOfTextAtSize(label, 10);
+                        page.drawText(label, {
+                            x: numMode === 'center' ? (width - lw) / 2 : Math.max(18, width - lw - 24),
+                            y: 18,
+                            size: 10,
+                            font,
+                            color: window.PDFLib.rgb(0.25, 0.28, 0.35),
+                            opacity: 0.85,
+                        });
+                    }
+                });
+                const bytes = await doc.save();
+                const count = await verifyPdfOutput(bytes);
+                const stem = pdfFile.name.replace(/\.pdf$/i, '');
+                lastResult = { filename: `${stem}_sellado.pdf`, mime: 'application/pdf', bytes };
+                renderResultCard('mRes', `${count} páginas procesadas`);
+                showToast('¡PDF listo!');
+            } catch (e) {
+                showToolError(friendlyPdfError(e));
+            } finally {
+                btn.disabled = false; btn.textContent = 'Aplicar al PDF';
+            }
+        };
+    }
+
+    function renderPdfCrop(header) {
+        let pdfFile = null;
+        workspaceEl.innerHTML = `${header}
+            <div class="m-panel">
+                <h2>Recortar PDF</h2>
+                <p class="m-panel-desc">Recorta márgenes exteriores en porcentaje conservando el texto vectorial sin conexión.</p>
+                ${helpBannerHtml('Cada margen admite entre 0% y 35%. El archivo original no se modifica.')}
+                <input type="file" id="mFileIn" accept=".pdf,application/pdf" hidden>
+                <button type="button" class="m-pick-btn" id="mPickBtn">+ Seleccionar PDF</button>
+                <div id="mPickedName" class="m-panel-desc"></div>
+                <div class="m-media-opts">
+                    <div class="m-field"><label for="mCropTop">Superior (%)</label><input id="mCropTop" type="number" min="0" max="35" value="5"></div>
+                    <div class="m-field"><label for="mCropBot">Inferior (%)</label><input id="mCropBot" type="number" min="0" max="35" value="5"></div>
+                </div>
+                <div class="m-media-opts">
+                    <div class="m-field"><label for="mCropLeft">Izquierdo (%)</label><input id="mCropLeft" type="number" min="0" max="35" value="5"></div>
+                    <div class="m-field"><label for="mCropRight">Derecho (%)</label><input id="mCropRight" type="number" min="0" max="35" value="5"></div>
+                </div>
+                <button type="button" class="m-primary-btn" id="mRunBtn">Recortar PDF</button>
+                <div id="mErr" class="m-error-box" style="display:none;"></div>
+                <div id="mRes"></div>
+            </div>`;
+        bindBack();
+        bindSinglePdfPicker((f) => { pdfFile = f; });
+        document.getElementById('mRunBtn').onclick = async () => {
+            if (!pdfFile) return showToolError('Selecciona un PDF válido primero.');
+            const top = Math.max(0, Math.min(35, Number(document.getElementById('mCropTop').value) || 0));
+            const bot = Math.max(0, Math.min(35, Number(document.getElementById('mCropBot').value) || 0));
+            const left = Math.max(0, Math.min(35, Number(document.getElementById('mCropLeft').value) || 0));
+            const right = Math.max(0, Math.min(35, Number(document.getElementById('mCropRight').value) || 0));
+            const btn = document.getElementById('mRunBtn');
+            btn.disabled = true; btn.textContent = 'Recortando...';
+            try {
+                const doc = await window.PDFLib.PDFDocument.load(await pdfFile.arrayBuffer());
+                doc.getPages().forEach(page => {
+                    const box = page.getCropBox?.() || { x: 0, y: 0, ...page.getSize() };
+                    const nx = box.x + box.width * (left / 100);
+                    const ny = box.y + box.height * (bot / 100);
+                    const nw = box.width * (1 - (left + right) / 100);
+                    const nh = box.height * (1 - (top + bot) / 100);
+                    page.setCropBox(nx, ny, nw, nh);
+                });
+                const bytes = await doc.save();
+                const count = await verifyPdfOutput(bytes);
+                const stem = pdfFile.name.replace(/\.pdf$/i, '');
+                lastResult = { filename: `${stem}_recortado.pdf`, mime: 'application/pdf', bytes };
+                renderResultCard('mRes', `${count} páginas recortadas`);
+                showToast('¡PDF recortado!');
+            } catch (e) {
+                showToolError(friendlyPdfError(e));
+            } finally {
+                btn.disabled = false; btn.textContent = 'Recortar PDF';
+            }
+        };
     }
 
     // Bridge nativo para Tesseract OCR offline

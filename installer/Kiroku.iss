@@ -1,5 +1,5 @@
 #define MyAppName "Kiroku"
-#define MyAppVersion "2.2.4"
+#define MyAppVersion "2.2.5"
 #define MyAppExeName "Kiroku.exe"
 
 [Setup]
@@ -31,8 +31,8 @@ RestartApplications=no
 UsePreviousAppDir=no
 UsePreviousTasks=yes
 SetupLogging=yes
-VersionInfoVersion=2.2.4.0
-VersionInfoProductVersion=2.2.4.0
+VersionInfoVersion=2.2.5.0
+VersionInfoProductVersion=2.2.5.0
 VersionInfoProductName=Kiroku
 VersionInfoDescription=Instalador de Kiroku
 VersionInfoCompany=Kiroku

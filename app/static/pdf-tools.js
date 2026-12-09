@@ -1,5 +1,5 @@
 /* ============================================================
-   DocuMorph Pro 2.0 - Dividir, Comprimir, PDF<->Imágenes y Actualizador
+   Kiroku - Suite de Herramientas PDF Desbloqueadas y Actualizador
    ============================================================ */
 (() => {
     function init() {
@@ -12,65 +12,139 @@
 
         const TOOL_META = {
             split: {
-                title: 'Dividir PDF',
+                title: 'Dividir PDF', tab: 'Dividir', mode: 'uploaded',
                 pill: 'Extraer páginas o separar documentos',
                 heading: 'Divide un <span class="gradient-text-red">PDF</span> por rangos o páginas sueltas',
                 desc: 'Extrae solo las páginas que necesitas en un nuevo PDF o separa cada página en archivos individuales dentro de un ZIP.',
-                accept: '.pdf',
-                multiple: false,
-                cta: 'Dividir PDF ahora',
+                accept: '.pdf', multiple: false, cta: 'Dividir PDF ahora',
             },
             compress: {
-                title: 'Comprimir PDF',
+                title: 'Comprimir PDF', tab: 'Comprimir', mode: 'uploaded',
                 pill: 'Optimización inteligente sin perder lectura',
                 heading: 'Reduce el peso de tu <span class="gradient-text-blue">PDF</span> al instante',
                 desc: 'Limpia objetos redundantes y optimiza imágenes incrustadas conservando el archivo original intacto.',
-                accept: '.pdf',
-                multiple: false,
-                cta: 'Comprimir PDF ahora',
+                accept: '.pdf', multiple: false, cta: 'Comprimir PDF ahora',
             },
             'pdf-to-images': {
-                title: 'PDF a Imágenes',
+                title: 'PDF a Imágenes', tab: 'PDF a JPG/PNG', mode: 'uploaded',
                 pill: 'Exportación nítida a JPG o PNG',
                 heading: 'Convierte páginas <span class="gradient-text-red">PDF</span> en imágenes <span class="gradient-text-blue">JPG / PNG</span>',
                 desc: 'Exporta una página concreta o todas las páginas en alta resolución (hasta 300 DPI) en un paquete ZIP.',
-                accept: '.pdf',
-                multiple: false,
-                cta: 'Exportar páginas a imágenes',
+                accept: '.pdf', multiple: false, cta: 'Exportar páginas a imágenes',
             },
             'images-to-pdf': {
-                title: 'Imágenes a PDF',
+                title: 'Imágenes a PDF', tab: 'JPG/PNG a PDF', mode: 'images',
                 pill: 'JPG, PNG, WebP, BMP o TIFF en un solo PDF',
                 heading: 'Une tus <span class="gradient-text-blue">imágenes</span> en un documento <span class="gradient-text-red">PDF</span>',
                 desc: 'Ordena hasta 30 fotos o capturas, elige tamaño de página y márgenes y genera un PDF listo para compartir.',
-                accept: '.png,.jpg,.jpeg,.webp,.bmp,.gif,.tif,.tiff',
-                multiple: true,
-                cta: 'Crear PDF con las imágenes',
+                accept: '.png,.jpg,.jpeg,.webp,.bmp,.gif,.tif,.tiff', multiple: true, cta: 'Crear PDF con las imágenes',
+            },
+            rotate: {
+                title: 'Rotar PDF', tab: 'Rotar', mode: 'uploaded',
+                pill: 'Rotación vectorial sin pérdida',
+                heading: 'Gira las páginas de tu <span class="gradient-text-red">PDF</span> a tu gusto',
+                desc: 'Rota todas las páginas o un rango específico en 90°, 180° o 270° conservando texto e imágenes intactos.',
+                accept: '.pdf', multiple: false, cta: 'Rotar PDF ahora',
+            },
+            reorder: {
+                title: 'Ordenar PDF', tab: 'Ordenar', mode: 'uploaded',
+                pill: 'Reorganización e inversión de páginas',
+                heading: 'Reordena o invierte las páginas de tu <span class="gradient-text-blue">PDF</span>',
+                desc: 'Escribe el nuevo orden (ej. 3, 1-2, 5) o invierte el documento completo de fin a inicio.',
+                accept: '.pdf', multiple: false, cta: 'Guardar nuevo orden',
+            },
+            watermark: {
+                title: 'Marca de agua', tab: 'Marca de agua', mode: 'uploaded',
+                pill: 'Sello de texto personalizable',
+                heading: 'Estampa una <span class="gradient-text-red">marca de agua</span> sobre tu PDF',
+                desc: 'Configura texto, posición (diagonal, centrada, cabecera o pie), transparencia, color y tamaño.',
+                accept: '.pdf', multiple: false, cta: 'Aplicar marca de agua',
+            },
+            'page-numbers': {
+                title: 'Números de página', tab: 'Numerar', mode: 'uploaded',
+                pill: 'Numeración automática limpia',
+                heading: 'Añade <span class="gradient-text-blue">números de página</span> a tu PDF',
+                desc: 'Elige esquina o centro en pie o cabecera, número inicial y estilo de numeración.',
+                accept: '.pdf', multiple: false, cta: 'Numerar páginas',
+            },
+            protect: {
+                title: 'Proteger PDF', tab: 'Proteger', mode: 'uploaded',
+                pill: 'Cifrado local fuerte AES-256',
+                heading: 'Protege tu <span class="gradient-text-blue">PDF</span> con contraseña',
+                desc: 'Cifra el documento localmente con AES-256 para impedir su apertura sin autorización.',
+                accept: '.pdf', multiple: false, cta: 'Cifrar y proteger PDF',
+            },
+            unlock: {
+                title: 'Desbloquear PDF', tab: 'Desbloquear', mode: 'direct_single',
+                pill: 'Eliminación local de contraseña',
+                heading: 'Quita la contraseña de tu <span class="gradient-text-red">PDF</span> protegido',
+                desc: 'Introduce la clave actual del archivo para guardar una copia desbloqueada lista para editar.',
+                accept: '.pdf', multiple: false, cta: 'Desbloquear PDF',
+            },
+            crop: {
+                title: 'Recortar PDF', tab: 'Recortar', mode: 'uploaded',
+                pill: 'Ajuste limpio de márgenes',
+                heading: 'Recorta los márgenes de tu <span class="gradient-text-red">PDF</span>',
+                desc: 'Ajusta el encuadre superior, inferior y lateral en porcentaje manteniendo el contenido vectorial.',
+                accept: '.pdf', multiple: false, cta: 'Recortar márgenes',
+            },
+            repair: {
+                title: 'Reparar PDF', tab: 'Reparar', mode: 'direct_single',
+                pill: 'Reconstrucción de referencias XRef y flujos',
+                heading: 'Repara y limpia un <span class="gradient-text-blue">PDF</span> dañado',
+                desc: 'Reconstruye la estructura interna y tabla de referencias cuando el archivo tenga páginas recuperables.',
+                accept: '.pdf', multiple: false, cta: 'Reparar PDF ahora',
+            },
+            compare: {
+                title: 'Comparar PDF', tab: 'Comparar', mode: 'compare',
+                pill: 'Análisis de diferencias página por página',
+                heading: 'Compara dos documentos <span class="gradient-text-blue">PDF</span>',
+                desc: 'Detecta cambios de texto entre dos versiones de un PDF y descarga un informe completo de diferencias.',
+                accept: '.pdf', multiple: true, cta: 'Comparar ambos PDF',
             },
         };
 
         let activeTool = 'split';
         let uploadedPdf = null;
+        let rawPdfFile = null;
+        let compareFiles = [];
         let imageFiles = [];
         let splitMode = 'extract';
         let compressLevel = 'medium';
         let exportFmt = 'jpg';
         let isBusy = false;
 
+        function resetState() {
+            uploadedPdf = null;
+            rawPdfFile = null;
+            compareFiles = [];
+            imageFiles.forEach(x => URL.revokeObjectURL(x.previewUrl));
+            imageFiles = [];
+        }
+
         function renderShell() {
             const meta = TOOL_META[activeTool];
+            const tabsHtml = Object.entries(TOOL_META)
+                .map(([key, item]) => `<button type="button" class="pdf-tool-tab ${activeTool === key ? 'active' : ''}" data-pt-tool="${key}">${api.escapeHtml(item.tab)}</button>`)
+                .join('');
+            const dropTitle = meta.mode === 'images'
+                ? 'Toca o arrastra tus imágenes aquí'
+                : meta.mode === 'compare'
+                    ? 'Selecciona los 2 archivos PDF a comparar'
+                    : 'Toca o arrastra tu archivo PDF aquí';
+            const dropSub = meta.mode === 'images'
+                ? 'Hasta 30 imágenes · PNG, JPG, WebP, BMP, TIFF · máx. 50 MB c/u'
+                : meta.mode === 'compare'
+                    ? 'Elige 2 documentos PDF (Versión A y Versión B) · máx. 50 MB c/u'
+                    : 'Máximo 50 MB · Procesamiento 100% privado en tu equipo';
+
             container.innerHTML = `
                 <div class="converter-top-bar">
                     <button class="btn-back-tools" id="ptBackBtn" type="button">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
                         <span>Todas las herramientas</span>
                     </button>
-                    <div class="pdf-tools-switcher" role="tablist" aria-label="Herramientas PDF">
-                        <button type="button" class="pdf-tool-tab ${activeTool === 'split' ? 'active' : ''}" data-pt-tool="split">Dividir PDF</button>
-                        <button type="button" class="pdf-tool-tab ${activeTool === 'compress' ? 'active' : ''}" data-pt-tool="compress">Comprimir PDF</button>
-                        <button type="button" class="pdf-tool-tab ${activeTool === 'pdf-to-images' ? 'active' : ''}" data-pt-tool="pdf-to-images">PDF a JPG/PNG</button>
-                        <button type="button" class="pdf-tool-tab ${activeTool === 'images-to-pdf' ? 'active' : ''}" data-pt-tool="images-to-pdf">JPG/PNG a PDF</button>
-                    </div>
+                    <div class="pdf-tools-switcher" role="tablist" aria-label="Herramientas PDF">${tabsHtml}</div>
                     <div class="active-tool-indicator">
                         <span class="live-status-dot"></span>
                         <span>Herramienta: <strong>${api.escapeHtml(meta.title)}</strong></span>
@@ -97,8 +171,8 @@
                                 </svg>
                             </div>
                         </div>
-                        <h2 class="dropzone-heading">${meta.multiple ? 'Toca o arrastra tus imágenes aquí' : 'Toca o arrastra tu archivo PDF aquí'}</h2>
-                        <p class="dropzone-sub">${meta.multiple ? 'Hasta 30 imágenes · PNG, JPG, WebP, BMP, TIFF · máx. 50 MB c/u' : 'Máximo 50 MB · Archivo original intacto'}</p>
+                        <h2 class="dropzone-heading">${dropTitle}</h2>
+                        <p class="dropzone-sub">${dropSub}</p>
                     </div>
                 </section>
 
@@ -127,8 +201,7 @@
         }
 
         function bindShellEvents() {
-            const backBtn = document.getElementById('ptBackBtn');
-            backBtn?.addEventListener('click', () => {
+            document.getElementById('ptBackBtn')?.addEventListener('click', () => {
                 if (!isBusy) api.switchView('catalog');
             });
 
@@ -136,9 +209,7 @@
                 btn.addEventListener('click', () => {
                     if (isBusy) return;
                     const nextTool = btn.getAttribute('data-pt-tool');
-                    if (nextTool && nextTool !== activeTool) {
-                        openTool(nextTool);
-                    }
+                    if (nextTool && nextTool !== activeTool) openTool(nextTool);
                 });
             });
 
@@ -162,9 +233,7 @@
                 dropzone.addEventListener('drop', (e) => {
                     e.preventDefault();
                     dropzone.classList.remove('drag-active');
-                    if (e.dataTransfer?.files?.length) {
-                        handleSelectedFiles(e.dataTransfer.files);
-                    }
+                    if (e.dataTransfer?.files?.length) handleSelectedFiles(e.dataTransfer.files);
                 });
                 input.addEventListener('change', () => {
                     if (input.files?.length) {
@@ -180,8 +249,9 @@
         async function handleSelectedFiles(fileList) {
             const files = Array.from(fileList);
             if (!files.length) return;
+            const meta = TOOL_META[activeTool];
 
-            if (activeTool === 'images-to-pdf') {
+            if (meta.mode === 'images') {
                 const validImgs = files.filter(f => /\.(png|jpe?g|webp|bmp|gif|tiff?)$/i.test(f.name) || f.type.startsWith('image/'));
                 if (!validImgs.length) {
                     api.showToast('Selecciona imágenes válidas (PNG, JPG, WebP, BMP, TIFF).', 'error');
@@ -196,8 +266,27 @@
                         api.showToast(`${f.name} supera el límite de 50 MB.`, 'error');
                         continue;
                     }
-                    const previewUrl = URL.createObjectURL(f);
-                    imageFiles.push({ file: f, previewUrl });
+                    imageFiles.push({ file: f, previewUrl: URL.createObjectURL(f) });
+                }
+                refreshWorkspace();
+                return;
+            }
+
+            if (meta.mode === 'compare') {
+                for (const f of files) {
+                    if (!f.name.toLowerCase().endsWith('.pdf')) {
+                        api.showToast('Selecciona únicamente archivos PDF (.pdf).', 'error');
+                        continue;
+                    }
+                    if (f.size > 50 * 1024 * 1024) {
+                        api.showToast(`${f.name} supera el límite de 50 MB.`, 'error');
+                        continue;
+                    }
+                    if (compareFiles.length < 2) compareFiles.push(f);
+                    else compareFiles[1] = f;
+                }
+                if (compareFiles.length === 1) {
+                    api.showToast('Archivo A cargado. Selecciona ahora el segundo PDF (Archivo B).', 'info');
                 }
                 refreshWorkspace();
                 return;
@@ -210,6 +299,13 @@
             }
             if (pdfFile.size > 50 * 1024 * 1024) {
                 api.showToast('El PDF supera el límite de 50 MB.', 'error');
+                return;
+            }
+
+            if (meta.mode === 'direct_single') {
+                rawPdfFile = pdfFile;
+                refreshWorkspace();
+                api.showToast('Archivo listo para procesar.', 'success');
                 return;
             }
 
@@ -244,13 +340,21 @@
             const controls = document.getElementById('ptSidebarControls');
             if (!dropCard || !workspace || !canvasArea || !controls) return;
 
-            const hasData = activeTool === 'images-to-pdf' ? imageFiles.length > 0 : Boolean(uploadedPdf);
+            const meta = TOOL_META[activeTool];
+            const hasData = meta.mode === 'images'
+                ? imageFiles.length > 0
+                : meta.mode === 'compare'
+                    ? compareFiles.length > 0
+                    : meta.mode === 'direct_single'
+                        ? Boolean(rawPdfFile)
+                        : Boolean(uploadedPdf);
+
             dropCard.style.display = hasData ? 'none' : 'block';
             workspace.style.display = hasData ? 'grid' : 'none';
             if (results) results.style.display = 'none';
             if (!hasData) return;
 
-            if (activeTool === 'images-to-pdf') {
+            if (meta.mode === 'images') {
                 canvasArea.innerHTML = `
                     <div class="workspace-top-bar">
                         <div class="canvas-status-chip">
@@ -276,28 +380,15 @@
                         `).join('')}
                     </div>
                 `;
-
-                document.getElementById('ptAddImagesBtn')?.addEventListener('click', () => {
-                    document.getElementById('ptFileInput')?.click();
-                });
-                document.getElementById('ptClearImagesBtn')?.addEventListener('click', () => {
-                    imageFiles.forEach(x => URL.revokeObjectURL(x.previewUrl));
-                    imageFiles = [];
-                    refreshWorkspace();
-                });
+                document.getElementById('ptAddImagesBtn')?.addEventListener('click', () => document.getElementById('ptFileInput')?.click());
+                document.getElementById('ptClearImagesBtn')?.addEventListener('click', () => { resetState(); refreshWorkspace(); });
                 canvasArea.querySelectorAll('[data-img-up]').forEach(btn => btn.addEventListener('click', () => {
                     const idx = Number(btn.getAttribute('data-img-up'));
-                    if (idx > 0) {
-                        [imageFiles[idx - 1], imageFiles[idx]] = [imageFiles[idx], imageFiles[idx - 1]];
-                        refreshWorkspace();
-                    }
+                    if (idx > 0) { [imageFiles[idx - 1], imageFiles[idx]] = [imageFiles[idx], imageFiles[idx - 1]]; refreshWorkspace(); }
                 }));
                 canvasArea.querySelectorAll('[data-img-down]').forEach(btn => btn.addEventListener('click', () => {
                     const idx = Number(btn.getAttribute('data-img-down'));
-                    if (idx < imageFiles.length - 1) {
-                        [imageFiles[idx + 1], imageFiles[idx]] = [imageFiles[idx], imageFiles[idx + 1]];
-                        refreshWorkspace();
-                    }
+                    if (idx < imageFiles.length - 1) { [imageFiles[idx + 1], imageFiles[idx]] = [imageFiles[idx], imageFiles[idx + 1]]; refreshWorkspace(); }
                 }));
                 canvasArea.querySelectorAll('[data-img-del]').forEach(btn => btn.addEventListener('click', () => {
                     const idx = Number(btn.getAttribute('data-img-del'));
@@ -305,7 +396,6 @@
                     if (removed) URL.revokeObjectURL(removed.previewUrl);
                     refreshWorkspace();
                 }));
-
                 controls.innerHTML = `
                     <h2 class="sidebar-main-title">Imágenes a PDF</h2>
                     <div class="pt-field-row">
@@ -332,7 +422,89 @@
                 return;
             }
 
-            // Vistas para 1 PDF: split, compress, pdf-to-images
+            if (meta.mode === 'compare') {
+                canvasArea.innerHTML = `
+                    <div class="workspace-top-bar">
+                        <div class="canvas-status-chip">
+                            <span class="status-pulse-dot"></span>
+                            <span class="status-text">${compareFiles.length} / 2 PDF seleccionados</span>
+                        </div>
+                        <div class="workspace-top-actions">
+                            <button type="button" class="btn-workspace-add" id="ptAddCompareBtn">${compareFiles.length < 2 ? '+ Elegir segundo PDF' : 'Cambiar segundo PDF'}</button>
+                            <button type="button" class="btn-workspace-clear" id="ptClearCompareBtn">Limpiar</button>
+                        </div>
+                    </div>
+                    <div style="display:grid;gap:12px;">
+                        ${[0, 1].map(i => {
+                            const f = compareFiles[i];
+                            return `<div class="pt-doc-preview-card">
+                                <div class="pt-doc-meta">
+                                    <h3>Archivo ${i === 0 ? 'A (Base)' : 'B (Comparado)'}: ${f ? api.escapeHtml(f.name) : 'Pendiente de seleccionar'}</h3>
+                                    <p>${f ? `⚖️ ${api.formatBytes(f.size)}` : 'Pulsa "+ Elegir segundo PDF" para añadirlo.'}</p>
+                                </div>
+                            </div>`;
+                        }).join('')}
+                    </div>
+                `;
+                document.getElementById('ptAddCompareBtn')?.addEventListener('click', () => document.getElementById('ptFileInput')?.click());
+                document.getElementById('ptClearCompareBtn')?.addEventListener('click', () => { resetState(); refreshWorkspace(); });
+                controls.innerHTML = `
+                    <h2 class="sidebar-main-title">Comparar PDF</h2>
+                    <p class="sidebar-subtitle">Compara el texto página por página entre ambos documentos.</p>
+                    <div class="pt-field-row">
+                        <label for="ptOutputName">Nombre del informe (.txt)</label>
+                        <input type="text" id="ptOutputName" class="custom-text-input" value="comparacion_pdf.txt">
+                    </div>
+                `;
+                return;
+            }
+
+            if (meta.mode === 'direct_single') {
+                const stem = rawPdfFile.name.replace(/\.pdf$/i, '');
+                canvasArea.innerHTML = `
+                    <div class="workspace-top-bar">
+                        <div class="canvas-status-chip">
+                            <span class="status-pulse-dot"></span>
+                            <span class="status-text">Archivo seleccionado</span>
+                        </div>
+                        <div class="workspace-top-actions">
+                            <button type="button" class="btn-workspace-add" id="ptReplaceDirectBtn">Cambiar PDF</button>
+                        </div>
+                    </div>
+                    <div class="pt-doc-preview-card">
+                        <div class="pt-doc-meta">
+                            <h3>${api.escapeHtml(rawPdfFile.name)}</h3>
+                            <p>⚖️ Tamaño: ${api.formatBytes(rawPdfFile.size)}</p>
+                        </div>
+                    </div>
+                `;
+                document.getElementById('ptReplaceDirectBtn')?.addEventListener('click', () => { resetState(); refreshWorkspace(); });
+                if (activeTool === 'unlock') {
+                    controls.innerHTML = `
+                        <h2 class="sidebar-main-title">Desbloquear PDF</h2>
+                        <div class="pt-field-row">
+                            <label for="ptUnlockPass">Contraseña actual del PDF</label>
+                            <input type="password" id="ptUnlockPass" class="custom-text-input" placeholder="Introduce la clave para abrirlo">
+                        </div>
+                        <div class="pt-field-row">
+                            <label for="ptOutputName">Nombre de salida</label>
+                            <input type="text" id="ptOutputName" class="custom-text-input" value="${api.escapeHtml(stem + '_desbloqueado.pdf')}">
+                        </div>
+                    `;
+                } else {
+                    controls.innerHTML = `
+                        <h2 class="sidebar-main-title">Reparar PDF</h2>
+                        <p class="sidebar-subtitle">Reconstruye referencias cruzadas (XRef) y objetos recuperables en un nuevo documento limpio.</p>
+                        <div class="pt-field-row">
+                            <label for="ptOutputName">Nombre de salida</label>
+                            <input type="text" id="ptOutputName" class="custom-text-input" value="${api.escapeHtml(stem + '_reparado.pdf')}">
+                        </div>
+                    `;
+                }
+                return;
+            }
+
+            // Vistas para 1 PDF pre-inspeccionado
             const stem = (uploadedPdf.original_filename || uploadedPdf.filename || 'documento.pdf').replace(/\.pdf$/i, '');
             canvasArea.innerHTML = `
                 <div class="workspace-top-bar">
@@ -354,10 +526,7 @@
                     </div>
                 </div>
             `;
-            document.getElementById('ptReplacePdfBtn')?.addEventListener('click', () => {
-                uploadedPdf = null;
-                refreshWorkspace();
-            });
+            document.getElementById('ptReplacePdfBtn')?.addEventListener('click', () => { resetState(); refreshWorkspace(); });
 
             if (activeTool === 'split') {
                 controls.innerHTML = `
@@ -382,10 +551,7 @@
                     </div>
                 `;
                 controls.querySelectorAll('input[name="ptSplitMode"]').forEach(radio => {
-                    radio.addEventListener('change', () => {
-                        splitMode = radio.value;
-                        refreshWorkspace();
-                    });
+                    radio.addEventListener('change', () => { splitMode = radio.value; refreshWorkspace(); });
                 });
             } else if (activeTool === 'compress') {
                 controls.innerHTML = `
@@ -416,7 +582,7 @@
                         radio.closest('.tool-option-card')?.classList.add('active');
                     });
                 });
-            } else {
+            } else if (activeTool === 'pdf-to-images') {
                 controls.innerHTML = `
                     <h2 class="sidebar-main-title">PDF a Imágenes</h2>
                     <div class="tool-option-cards">
@@ -454,6 +620,172 @@
                         radio.closest('.tool-option-card')?.classList.add('active');
                     });
                 });
+            } else if (activeTool === 'rotate') {
+                controls.innerHTML = `
+                    <h2 class="sidebar-main-title">Rotar PDF</h2>
+                    <div class="pt-field-row">
+                        <label for="ptRotateAngle">Ángulo de giro</label>
+                        <select id="ptRotateAngle" class="pt-select">
+                            <option value="90" selected>90° a la derecha (horario)</option>
+                            <option value="180">180° (invertir verticalmente)</option>
+                            <option value="270">90° a la izquierda (270°)</option>
+                        </select>
+                    </div>
+                    <div class="pt-field-row">
+                        <label for="ptPageRange">Páginas (opcional, ej. 1-3, 5 o vacío = todas)</label>
+                        <input type="text" id="ptPageRange" class="custom-text-input" placeholder="Todas (1-${uploadedPdf.total_pages})">
+                    </div>
+                    <div class="pt-field-row">
+                        <label for="ptOutputName">Nombre de salida</label>
+                        <input type="text" id="ptOutputName" class="custom-text-input" value="${api.escapeHtml(stem + '_rotado.pdf')}">
+                    </div>
+                `;
+            } else if (activeTool === 'reorder') {
+                const defaultSeq = uploadedPdf.total_pages > 1 ? `1-${uploadedPdf.total_pages}` : '1';
+                controls.innerHTML = `
+                    <h2 class="sidebar-main-title">Ordenar PDF</h2>
+                    <div class="pt-field-row">
+                        <label for="ptPageOrder">Nuevo orden de páginas (ej. 3, 1-2 o escribe "reverse")</label>
+                        <input type="text" id="ptPageOrder" class="custom-text-input" value="${defaultSeq}" placeholder="Ej. 3, 1-2 o reverse">
+                    </div>
+                    <div class="pt-field-row">
+                        <button type="button" class="btn-secondary" id="ptReverseOrderBtn" style="width:100%;">Invertir orden completo (${uploadedPdf.total_pages}→1)</button>
+                    </div>
+                    <div class="pt-field-row">
+                        <label for="ptOutputName">Nombre de salida</label>
+                        <input type="text" id="ptOutputName" class="custom-text-input" value="${api.escapeHtml(stem + '_ordenado.pdf')}">
+                    </div>
+                `;
+                document.getElementById('ptReverseOrderBtn')?.addEventListener('click', () => {
+                    const inp = document.getElementById('ptPageOrder');
+                    if (inp) inp.value = 'reverse';
+                });
+            } else if (activeTool === 'watermark') {
+                controls.innerHTML = `
+                    <h2 class="sidebar-main-title">Marca de agua</h2>
+                    <div class="pt-field-row">
+                        <label for="ptWmText">Texto de la marca de agua</label>
+                        <input type="text" id="ptWmText" class="custom-text-input" maxlength="120" value="CONFIDENCIAL">
+                    </div>
+                    <div class="pt-grid-2">
+                        <div class="pt-field-row">
+                            <label for="ptWmPos">Posición</label>
+                            <select id="ptWmPos" class="pt-select">
+                                <option value="diagonal" selected>Diagonal centrada</option>
+                                <option value="center">Horizontal centrada</option>
+                                <option value="top">Encabezado superior</option>
+                                <option value="bottom">Pie inferior</option>
+                            </select>
+                        </div>
+                        <div class="pt-field-row">
+                            <label for="ptWmSize">Tamaño (pt)</label>
+                            <input type="number" id="ptWmSize" class="custom-text-input" min="10" max="120" value="44">
+                        </div>
+                    </div>
+                    <div class="pt-grid-2">
+                        <div class="pt-field-row">
+                            <label for="ptWmOpacity">Opacidad (10%–90%)</label>
+                            <input type="number" id="ptWmOpacity" class="custom-text-input" min="10" max="90" value="25">
+                        </div>
+                        <div class="pt-field-row">
+                            <label for="ptWmColor">Color</label>
+                            <input type="color" id="ptWmColor" value="#64748b" style="width:100%;height:42px;border-radius:10px;">
+                        </div>
+                    </div>
+                    <div class="pt-field-row">
+                        <label for="ptPageRange">Páginas (opcional, vacío = todas)</label>
+                        <input type="text" id="ptPageRange" class="custom-text-input" placeholder="Todas (1-${uploadedPdf.total_pages})">
+                    </div>
+                    <div class="pt-field-row">
+                        <label for="ptOutputName">Nombre de salida</label>
+                        <input type="text" id="ptOutputName" class="custom-text-input" value="${api.escapeHtml(stem + '_marca_agua.pdf')}">
+                    </div>
+                `;
+            } else if (activeTool === 'page-numbers') {
+                controls.innerHTML = `
+                    <h2 class="sidebar-main-title">Números de página</h2>
+                    <div class="pt-field-row">
+                        <label for="ptNumPos">Posición</label>
+                        <select id="ptNumPos" class="pt-select">
+                            <option value="bottom-right" selected>Abajo a la derecha</option>
+                            <option value="bottom-center">Abajo al centro</option>
+                            <option value="bottom-left">Abajo a la izquierda</option>
+                            <option value="top-right">Arriba a la derecha</option>
+                            <option value="top-center">Arriba al centro</option>
+                            <option value="top-left">Arriba a la izquierda</option>
+                        </select>
+                    </div>
+                    <div class="pt-grid-2">
+                        <div class="pt-field-row">
+                            <label for="ptNumFmt">Formato</label>
+                            <select id="ptNumFmt" class="pt-select">
+                                <option value="X / Y" selected>1 / ${uploadedPdf.total_pages}</option>
+                                <option value="Página X de Y">Página 1 de ${uploadedPdf.total_pages}</option>
+                                <option value="X">Solo número (1, 2…)</option>
+                            </select>
+                        </div>
+                        <div class="pt-field-row">
+                            <label for="ptNumStart">Empezar en</label>
+                            <input type="number" id="ptNumStart" class="custom-text-input" min="1" max="9999" value="1">
+                        </div>
+                    </div>
+                    <div class="pt-field-row">
+                        <label for="ptPageRange">Páginas a numerar (vacío = todas)</label>
+                        <input type="text" id="ptPageRange" class="custom-text-input" placeholder="Todas (1-${uploadedPdf.total_pages})">
+                    </div>
+                    <div class="pt-field-row">
+                        <label for="ptOutputName">Nombre de salida</label>
+                        <input type="text" id="ptOutputName" class="custom-text-input" value="${api.escapeHtml(stem + '_numerado.pdf')}">
+                    </div>
+                `;
+            } else if (activeTool === 'protect') {
+                controls.innerHTML = `
+                    <h2 class="sidebar-main-title">Proteger PDF (AES-256)</h2>
+                    <div class="pt-field-row">
+                        <label for="ptProtectPass">Contraseña de apertura (mín. 4 caracteres)</label>
+                        <input type="password" id="ptProtectPass" class="custom-text-input" maxlength="128" placeholder="Escribe una contraseña segura">
+                    </div>
+                    <div class="pt-field-row">
+                        <label for="ptProtectPass2">Confirmar contraseña</label>
+                        <input type="password" id="ptProtectPass2" class="custom-text-input" maxlength="128" placeholder="Repite la contraseña">
+                    </div>
+                    <div class="pt-field-row">
+                        <label for="ptOutputName">Nombre de salida</label>
+                        <input type="text" id="ptOutputName" class="custom-text-input" value="${api.escapeHtml(stem + '_protegido.pdf')}">
+                    </div>
+                `;
+            } else if (activeTool === 'crop') {
+                controls.innerHTML = `
+                    <h2 class="sidebar-main-title">Recortar márgenes (%)</h2>
+                    <div class="pt-grid-2">
+                        <div class="pt-field-row">
+                            <label for="ptCropTop">Superior (%)</label>
+                            <input type="number" id="ptCropTop" class="custom-text-input" min="0" max="40" step="0.5" value="5">
+                        </div>
+                        <div class="pt-field-row">
+                            <label for="ptCropBottom">Inferior (%)</label>
+                            <input type="number" id="ptCropBottom" class="custom-text-input" min="0" max="40" step="0.5" value="5">
+                        </div>
+                    </div>
+                    <div class="pt-grid-2">
+                        <div class="pt-field-row">
+                            <label for="ptCropLeft">Izquierdo (%)</label>
+                            <input type="number" id="ptCropLeft" class="custom-text-input" min="0" max="40" step="0.5" value="5">
+                        </div>
+                        <div class="pt-field-row">
+                            <label for="ptCropRight">Derecho (%)</label>
+                            <input type="number" id="ptCropRight" class="custom-text-input" min="0" max="40" step="0.5" value="5">
+                        </div>
+                    </div>
+                    <div class="pt-field-row">
+                        <label for="ptPageRange">Páginas (vacío = todas)</label>
+                        <input type="text" id="ptPageRange" class="custom-text-input" placeholder="Todas (1-${uploadedPdf.total_pages})">
+                    </div>
+                    <div class="pt-field-row">
+                        <label for="ptOutputName">Nombre de salida</label>
+                        <input type="text" id="ptOutputName" class="custom-text-input" value="${api.escapeHtml(stem + '_recortado.pdf')}">
+                    </div>
+                `;
             }
         }
 
@@ -461,57 +793,126 @@
             if (isBusy) return;
             const btn = document.getElementById('ptExecuteBtn');
             const outName = document.getElementById('ptOutputName')?.value?.trim() || '';
+            const pageRange = document.getElementById('ptPageRange')?.value?.trim() || null;
             isBusy = true;
             if (btn) btn.disabled = true;
 
             try {
                 let res;
                 if (activeTool === 'split') {
-                    const pageRange = document.getElementById('ptPageRange')?.value?.trim() || null;
                     res = await api.secureFetch('/api/pdf/split', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            file_id: uploadedPdf.file_id,
-                            mode: splitMode,
-                            page_range: pageRange,
-                            custom_name: outName || null,
-                        }),
+                        method: 'POST', headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ file_id: uploadedPdf.file_id, mode: splitMode, page_range: pageRange, custom_name: outName || null }),
                     });
                 } else if (activeTool === 'compress') {
                     res = await api.secureFetch('/api/pdf/compress', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            file_id: uploadedPdf.file_id,
-                            level: compressLevel,
-                            custom_name: outName || null,
-                        }),
+                        method: 'POST', headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ file_id: uploadedPdf.file_id, level: compressLevel, custom_name: outName || null }),
                     });
                 } else if (activeTool === 'pdf-to-images') {
-                    const dpi = Number(document.getElementById('ptExportDpi')?.value || 150);
-                    const pageRange = document.getElementById('ptPageRange')?.value?.trim() || null;
                     res = await api.secureFetch('/api/pdf/to-images', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
+                        method: 'POST', headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({
                             file_id: uploadedPdf.file_id,
                             image_format: exportFmt,
-                            dpi,
+                            dpi: Number(document.getElementById('ptExportDpi')?.value || 150),
                             page_range: pageRange,
                             custom_name: outName || null,
                         }),
                     });
-                } else {
+                } else if (activeTool === 'images-to-pdf') {
                     const formData = new FormData();
                     imageFiles.forEach(item => formData.append('files', item.file));
                     formData.append('page_size', document.getElementById('ptImgPageSize')?.value || 'a4');
                     formData.append('margin', document.getElementById('ptImgMargin')?.value || 'small');
                     if (outName) formData.append('custom_name', outName);
-                    res = await api.secureFetch('/api/pdf/from-images', {
-                        method: 'POST',
-                        body: formData,
+                    res = await api.secureFetch('/api/pdf/from-images', { method: 'POST', body: formData });
+                } else if (activeTool === 'rotate') {
+                    res = await api.secureFetch('/api/pdf/rotate', {
+                        method: 'POST', headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            file_id: uploadedPdf.file_id,
+                            angle: Number(document.getElementById('ptRotateAngle')?.value || 90),
+                            page_range: pageRange,
+                            custom_name: outName || null,
+                        }),
                     });
+                } else if (activeTool === 'reorder') {
+                    res = await api.secureFetch('/api/pdf/reorder', {
+                        method: 'POST', headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            file_id: uploadedPdf.file_id,
+                            page_order: document.getElementById('ptPageOrder')?.value?.trim() || '',
+                            custom_name: outName || null,
+                        }),
+                    });
+                } else if (activeTool === 'watermark') {
+                    const opPct = Number(document.getElementById('ptWmOpacity')?.value || 25);
+                    res = await api.secureFetch('/api/pdf/watermark', {
+                        method: 'POST', headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            file_id: uploadedPdf.file_id,
+                            text: document.getElementById('ptWmText')?.value || '',
+                            position: document.getElementById('ptWmPos')?.value || 'diagonal',
+                            font_size: Number(document.getElementById('ptWmSize')?.value || 44),
+                            opacity: Math.max(0.05, Math.min(0.95, opPct / 100)),
+                            color_hex: document.getElementById('ptWmColor')?.value || '#64748b',
+                            page_range: pageRange,
+                            custom_name: outName || null,
+                        }),
+                    });
+                } else if (activeTool === 'page-numbers') {
+                    res = await api.secureFetch('/api/pdf/page-numbers', {
+                        method: 'POST', headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            file_id: uploadedPdf.file_id,
+                            position: document.getElementById('ptNumPos')?.value || 'bottom-right',
+                            label_format: document.getElementById('ptNumFmt')?.value || 'X / Y',
+                            start_num: Number(document.getElementById('ptNumStart')?.value || 1),
+                            page_range: pageRange,
+                            custom_name: outName || null,
+                        }),
+                    });
+                } else if (activeTool === 'protect') {
+                    const p1 = document.getElementById('ptProtectPass')?.value || '';
+                    const p2 = document.getElementById('ptProtectPass2')?.value || '';
+                    if (p1.length < 4) throw new Error('La contraseña debe tener al menos 4 caracteres.');
+                    if (p1 !== p2) throw new Error('Las contraseñas no coinciden.');
+                    res = await api.secureFetch('/api/pdf/protect', {
+                        method: 'POST', headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ file_id: uploadedPdf.file_id, password: p1, custom_name: outName || null }),
+                    });
+                } else if (activeTool === 'crop') {
+                    res = await api.secureFetch('/api/pdf/crop', {
+                        method: 'POST', headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            file_id: uploadedPdf.file_id,
+                            top_pct: Number(document.getElementById('ptCropTop')?.value || 0),
+                            bottom_pct: Number(document.getElementById('ptCropBottom')?.value || 0),
+                            left_pct: Number(document.getElementById('ptCropLeft')?.value || 0),
+                            right_pct: Number(document.getElementById('ptCropRight')?.value || 0),
+                            page_range: pageRange,
+                            custom_name: outName || null,
+                        }),
+                    });
+                } else if (activeTool === 'unlock') {
+                    const formData = new FormData();
+                    formData.append('file', rawPdfFile);
+                    formData.append('password', document.getElementById('ptUnlockPass')?.value || '');
+                    if (outName) formData.append('custom_name', outName);
+                    res = await api.secureFetch('/api/pdf/unlock', { method: 'POST', body: formData });
+                } else if (activeTool === 'repair') {
+                    const formData = new FormData();
+                    formData.append('file', rawPdfFile);
+                    if (outName) formData.append('custom_name', outName);
+                    res = await api.secureFetch('/api/pdf/repair', { method: 'POST', body: formData });
+                } else if (activeTool === 'compare') {
+                    if (compareFiles.length < 2) throw new Error('Selecciona los 2 archivos PDF antes de comparar.');
+                    const formData = new FormData();
+                    formData.append('file_a', compareFiles[0]);
+                    formData.append('file_b', compareFiles[1]);
+                    if (outName) formData.append('custom_name', outName);
+                    res = await api.secureFetch('/api/pdf/compare', { method: 'POST', body: formData });
                 }
 
                 if (!res.ok) {
@@ -521,7 +922,7 @@
                 const data = await res.json();
                 showResult(data);
                 api.updateHistoryCount?.();
-                api.showToast('¡Archivo generado con éxito!', 'success');
+                api.showToast('¡Proceso completado con éxito!', 'success');
             } catch (err) {
                 api.showToast(err.message, 'error');
             } finally {
@@ -540,9 +941,19 @@
             const s = data.stats || {};
             let metaLine = `⚖️ ${api.formatBytes(s.file_size || 0)}`;
             if (s.total_pages) metaLine = `📄 ${s.total_pages} ${s.total_pages === 1 ? 'página' : 'páginas'} · ${metaLine}`;
-            let savingsHtml = '';
+            let extraHtml = '';
             if (typeof s.saved_percent === 'number' && s.saved_bytes > 0) {
-                savingsHtml = `<div class="pt-savings-badge">↓ Ahorraste ${api.formatBytes(s.saved_bytes)} (${s.saved_percent}%) respecto a ${api.formatBytes(s.original_size)}</div>`;
+                extraHtml += `<div class="pt-savings-badge">↓ Ahorraste ${api.formatBytes(s.saved_bytes)} (${s.saved_percent}%) respecto a ${api.formatBytes(s.original_size)}</div>`;
+            }
+            if (Array.isArray(s.changed_pages)) {
+                const summary = s.identical
+                    ? '✓ Ambos documentos tienen exactamente el mismo texto extraíble.'
+                    : `Se detectaron diferencias en ${s.changed_pages.length} página(s): ${s.changed_pages.join(', ')}.`;
+                const linesHtml = (s.preview_diffs || []).map(line => {
+                    const cls = line.includes(': +') ? 'added' : line.includes(': -') ? 'removed' : '';
+                    return `<div class="pt-diff-line ${cls}">${api.escapeHtml(line)}</div>`;
+                }).join('');
+                extraHtml += `<p style="margin-top:8px;font-weight:600;">${api.escapeHtml(summary)}</p>${linesHtml ? `<div class="pt-diff-box">${linesHtml}</div>` : ''}`;
             }
 
             results.innerHTML = `
@@ -550,10 +961,10 @@
                     <div class="success-icon-wrap">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
                     </div>
-                    <div>
+                    <div style="flex:1;min-width:0;">
                         <h3 class="success-title">¡Proceso completado con éxito!</h3>
                         <p class="success-desc">Tu archivo está listo para descargar o guardar en tu carpeta.</p>
-                        ${savingsHtml}
+                        ${extraHtml}
                     </div>
                 </div>
                 <div class="converted-list">
@@ -584,29 +995,37 @@
             `;
 
             document.getElementById('ptStartAnother')?.addEventListener('click', () => {
-                uploadedPdf = null;
-                imageFiles.forEach(x => URL.revokeObjectURL(x.previewUrl));
-                imageFiles = [];
+                resetState();
                 renderShell();
             });
         }
 
         function openTool(toolKey) {
             activeTool = TOOL_META[toolKey] ? toolKey : 'split';
-            uploadedPdf = null;
-            imageFiles.forEach(x => URL.revokeObjectURL(x.previewUrl));
-            imageFiles = [];
+            resetState();
             renderShell();
             api.switchView('pdf-tools');
         }
 
-        // Enlazar tarjetas del catálogo
-        document.getElementById('cardSplitPdf')?.addEventListener('click', () => openTool('split'));
-        document.getElementById('cardCompressPdf')?.addEventListener('click', () => openTool('compress'));
-        document.getElementById('cardPdfToImages')?.addEventListener('click', () => openTool('pdf-to-images'));
-        document.getElementById('cardImagesToPdf')?.addEventListener('click', () => openTool('images-to-pdf'));
+        const CARD_BINDINGS = [
+            ['cardSplitPdf', 'split'],
+            ['cardCompressPdf', 'compress'],
+            ['cardPdfToImages', 'pdf-to-images'],
+            ['cardImagesToPdf', 'images-to-pdf'],
+            ['cardRotatePdf', 'rotate'],
+            ['cardReorderPdf', 'reorder'],
+            ['cardWatermarkPdf', 'watermark'],
+            ['cardPageNumbersPdf', 'page-numbers'],
+            ['cardProtectPdf', 'protect'],
+            ['cardUnlockPdf', 'unlock'],
+            ['cardCropPdf', 'crop'],
+            ['cardRepairPdf', 'repair'],
+            ['cardComparePdf', 'compare'],
+        ];
+        CARD_BINDINGS.forEach(([cardId, toolKey]) => {
+            document.getElementById(cardId)?.addEventListener('click', () => openTool(toolKey));
+        });
 
-        // Botón único de actualización en cabecera + apartado automático cuando hay nueva versión
         initUpdaterSystem();
 
         function initUpdaterSystem() {
@@ -645,17 +1064,11 @@
 
             function renderUpdateBanner(info) {
                 if (!banner) return;
-                if (!info || !info.available) {
-                    banner.style.display = 'none';
-                    banner.innerHTML = '';
-                    return;
-                }
                 const dismissed = sessionStorage.getItem('documorph_dismissed_update') === info.latest_version;
-                if (dismissed) {
+                if (!info.available || dismissed) {
                     banner.style.display = 'none';
                     return;
                 }
-
                 const previewLine = (info.notes || '')
                     .split('\n')
                     .map(l => l.replace(/^#+\s*/, '').trim())
@@ -781,7 +1194,6 @@
                 showUpdateModal(info);
             });
 
-            // Comprobación automática al iniciar y cada 30 minutos
             fetchUpdateStatus(true);
             setInterval(() => fetchUpdateStatus(true), 30 * 60 * 1000);
         }

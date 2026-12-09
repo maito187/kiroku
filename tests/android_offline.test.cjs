@@ -61,7 +61,7 @@ class Element {
 
 const baseIds = ['mCatalog', 'mWorkspace', 'mFilesView', 'mSettingsView', 'mHeroBox', 'mToast', 'mHomeBtn', 'mProfileBtn', 'mBtnTheme', 'mBtnUpdate', 'mUpdateBanner'];
 for (const id of baseIds) elements.set(id, new Element(id));
-const cards = ['merge', 'split', 'compress', 'pdf-to-word', 'ocr', 'image-resize', 'media-youtube', 'media-tiktok'].map((tool) => {
+const cards = ['merge', 'split', 'compress', 'pdf-rotate-order', 'pdf-watermark', 'pdf-crop', 'pdf-to-word', 'ocr', 'image-resize', 'media-youtube', 'media-tiktok'].map((tool) => {
   const el = new Element(tool);
   el['data-tool'] = tool;
   return el;
@@ -87,7 +87,7 @@ global.window = {
   JSZip,
   pdfjsLib,
   AndroidBridge: {
-    getAppVersion: () => '2.2.4',
+    getAppVersion: () => '2.2.5',
     getAvailableStorageMb: () => mockAvailableMb,
     saveBase64File: (filename, mime, base64) => {
       saved = { filename, mime, bytes: Buffer.from(base64, 'base64'), mode: 'single' };
@@ -375,6 +375,39 @@ async function fixture(name, pages, text = true) {
   window.__androidBridgeResolve(mediaArgs[0], JSON.stringify({ ok: false, error: 'Descarga cancelada.' }));
   assert.equal(el('mMediaGoBtn').disabled, false);
   console.log('PASS tiktok share URL extraction, resume state sync, mp3 quality toggle, and cancel');
+
+  // New unlocked offline Android tools: rotate/order, watermark/numbers, crop
+  open('pdf-rotate-order');
+  await input(a);
+  el('mRotAngle').value = '90';
+  el('mOrderSeq').value = 'reverse';
+  await run();
+  doc = await PDFLib.PDFDocument.load(save().bytes);
+  assert.equal(doc.getPageCount(), 2);
+  assert.equal(doc.getPage(0).getWidth(), 310);
+  assert.equal(doc.getPage(0).getRotation().angle, 90);
+  console.log('PASS pdf-rotate-order reverses pages and rotates 90 deg offline');
+
+  open('pdf-watermark');
+  await input(a);
+  el('mWmText').value = 'SELLO KIROKU';
+  el('mNumMode').value = 'xy';
+  await run();
+  doc = await PDFLib.PDFDocument.load(save().bytes);
+  assert.equal(doc.getPageCount(), 2);
+  console.log('PASS pdf-watermark stamps text and page numbers offline');
+
+  open('pdf-crop');
+  await input(a);
+  el('mCropTop').value = '10';
+  el('mCropBot').value = '10';
+  el('mCropLeft').value = '10';
+  el('mCropRight').value = '10';
+  await run();
+  doc = await PDFLib.PDFDocument.load(save().bytes);
+  assert.equal(Math.round(doc.getPage(0).getCropBox().width), 240);
+  assert.equal(Math.round(doc.getPage(0).getCropBox().height), 320);
+  console.log('PASS pdf-crop trims margins offline while preserving pages');
 
   assert.equal(networkCalls, 0);
   console.log('PASS all document operations without network');

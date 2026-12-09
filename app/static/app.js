@@ -139,6 +139,15 @@ document.addEventListener('DOMContentLoaded', () => {
     if (cardPdfToWord) cardPdfToWord.addEventListener('click', () => switchView('converter'));
     if (cardMergePdf) cardMergePdf.addEventListener('click', () => switchView('merge'));
     if (cardEditPdf) cardEditPdf.addEventListener('click', () => switchView('edit'));
+    document.getElementById('cardSignPdf')?.addEventListener('click', () => {
+        switchView('edit');
+        document.getElementById('toolSelectDraw')?.click();
+        showToast('Modo firma listo: carga tu PDF para dibujar o insertar tu firma PNG.', 'info');
+    });
+    document.getElementById('cardRedactPdf')?.addEventListener('click', () => {
+        switchView('pdf-text-editor');
+        setTimeout(() => document.querySelector('[data-editor-tool="redact"]')?.click(), 30);
+    });
     if (cardImageToIco) cardImageToIco.addEventListener('click', () => switchView('image-studio', 'ico'));
     if (cardRemoveBg) cardRemoveBg.addEventListener('click', () => switchView('image-studio', 'remove-bg'));
     if (cardConvertFormat) cardConvertFormat.addEventListener('click', () => switchView('image-studio', 'format'));

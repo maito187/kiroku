@@ -149,10 +149,26 @@ def wait_for_server(port, server, thread, timeout=60.0):
     return False
 
 
+def clear_stale_webview_cache():
+    """Elimina caché HTTP obsoleta de Edge WebView2 para reflejar mejoras de UI tras actualizar."""
+    if sys.platform != "win32":
+        return
+    import shutil
+    appdata = os.environ.get("APPDATA", "")
+    if not appdata:
+        return
+    base = os.path.join(appdata, "pywebview", "EBWebView", "Default")
+    for sub in ("Cache", "Code Cache", os.path.join("Service Worker", "CacheStorage")):
+        target = os.path.join(base, sub)
+        if os.path.isdir(target):
+            shutil.rmtree(target, ignore_errors=True)
+
+
 def open_native_window(app_url):
     import webview
     import app.main as app_main
 
+    clear_stale_webview_cache()
     # WebView2 bloquea descargas por defecto: las conversiones necesitan Guardar como.
     webview.settings["ALLOW_DOWNLOADS"] = True
     window = webview.create_window(

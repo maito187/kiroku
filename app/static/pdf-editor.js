@@ -22,7 +22,7 @@ function initPdfTextEditor() {
     root.innerHTML = `
         <section class="pdf-workbench">
             <button type="button" class="btn-back-tools" data-editor-back>← Volver al editor visual</button>
-            <div class="pdf-tool-heading"><span class="pdf-eyebrow">DOCUMORPH · EDITOR DE TEXTO</span><h1>Editar texto y borrar <span class="gradient-text-blue">contenido</span></h1><p>Añade texto, cambia fragmentos digitales, resalta o borra contenido. Cada editor guarda una copia independiente. Para continuar sobre el resultado del otro editor, descarga su copia y cárgala aquí.</p></div>
+            <div class="pdf-tool-heading"><span class="pdf-eyebrow">KIROKU · EDITOR DE TEXTO</span><h1>Editar texto y borrar <span class="gradient-text-blue">contenido</span></h1><p>Añade texto, cambia fragmentos digitales, resalta o borra contenido. Cada editor guarda una copia independiente. Para continuar sobre el resultado del otro editor, descarga su copia y cárgala aquí.</p></div>
             <div class="pdf-panel pdf-editor-filebar">
                 <div><strong id="editorFilename">Selecciona un PDF para empezar</strong><p class="pdf-muted" id="editorFileInfo">Hasta 50 MB. Los documentos escaneados admiten anotaciones, pero no edición de su texto mediante OCR.</p></div>
                 <button type="button" class="btn-primary" id="editorChooseFile">Cargar PDF</button><input type="file" id="editorFileInput" accept=".pdf" hidden>
